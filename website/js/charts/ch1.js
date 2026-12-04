@@ -384,11 +384,46 @@
         renderUnits(animate);
       }
 
+      /* ================================================= data table ===== */
+      var numEl = board.querySelector('details.board-numbers');
+      function updateTable() {
+        if (!numEl) return;
+        var mode = bus.get().mode;
+        if (mode === 'counts') {
+          Viz.fillTable(numEl, all, [
+            { key: 'year', label: 'Year', format: function (v) { return String(v); } },
+            { key: 'hosp', label: 'Hospitalisations', format: function (v) { return Viz.fmt.int(v); } },
+            { key: 'hosp_idx', label: 'Hosp. index (2011=100)', format: function (_, r) { return idx(r.hosp / base.hosp * 100); } },
+            { key: 'road_deaths', label: 'Road deaths', format: function (v) { return Viz.fmt.int(v); } },
+            { key: 'deaths_idx', label: 'Deaths index (2011=100)', format: function (_, r) { return idx(r.road_deaths / base.road_deaths * 100); } },
+            { key: 'population', label: 'Population', format: function (v) { return Viz.fmt.int(v); } },
+            { key: 'pop_idx', label: 'Pop. index (2011=100)', format: function (_, r) { return idx(r.population / base.population * 100); } },
+            { key: 'hosp_per_death', label: 'Admissions per death', format: function (_, r) { return String(perDeath(r)); } }
+          ], {
+            caption: 'Charts A & B: Annual crash hospitalisations, road deaths, population (2011 = 100) and admissions per death, ' + Y0 + '–' + Y1,
+            summary: 'Part 01 — The National Paradox'
+          });
+        } else {
+          Viz.fillTable(numEl, all, [
+            { key: 'year', label: 'Year', format: function (v) { return String(v); } },
+            { key: 'hosp_per_100k', label: 'Hosp. per 100,000', format: function (v) { return Viz.fmt.dp(v, 1); } },
+            { key: 'hosp_idx', label: 'Hosp. rate index (2011=100)', format: function (_, r) { return idx(r.hosp_per_100k / base.hosp_per_100k * 100); } },
+            { key: 'deaths_per_100k', label: 'Deaths per 100,000', format: function (v) { return rate2(v); } },
+            { key: 'deaths_idx', label: 'Death rate index (2011=100)', format: function (_, r) { return idx(r.deaths_per_100k / base.deaths_per_100k * 100); } },
+            { key: 'hosp_per_death', label: 'Admissions per death', format: function (_, r) { return String(perDeath(r)); } }
+          ], {
+            caption: 'Charts A & B: Rates per 100,000 people (2011 = 100) and admissions per death, ' + Y0 + '–' + Y1,
+            summary: 'Part 01 — The National Paradox'
+          });
+        }
+      }
+
       /* ================================================= link ===== */
       bus.on(function (state, changed, source) {
         if (changed.indexOf('mode') >= 0) {
           renderA(true);
           seg.set(state.mode, true);
+          updateTable();
         }
         if (changed.indexOf('year') >= 0) {
           showYear(state.year);
@@ -403,6 +438,7 @@
 
       Viz.responsive(hostA, function (w) { widthA = w; buildA(); renderA(false); });
       Viz.responsive(hostB, function (w) { widthB = w; layoutB(); updateB(false); });
+      updateTable();
       setChip();
     }
   };

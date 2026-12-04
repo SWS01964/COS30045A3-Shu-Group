@@ -513,11 +513,11 @@
   Viz.fillTable = function (details, rows, columns, opts) {
     if (!details) return;
     opts = opts || {};
-    var wrap = details.querySelector('.table-wrap');
+    var wrap = details.querySelector(':scope > .table-wrap');
     if (!wrap) {
       wrap = document.createElement('div');
       wrap.className = 'table-wrap';
-      var old = details.querySelector('table');
+      var old = details.querySelector(':scope > table');
       if (old) wrap.appendChild(old);
       details.appendChild(wrap);
     }
@@ -536,8 +536,8 @@
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', captionText);
     /* 14 identical "Show the numbers" summaries: give each a distinct name that still starts with its visible text */
-    var sum = details.querySelector('summary');
-    if (sum) sum.setAttribute('aria-label', (sum.textContent || 'Show the numbers').trim() + ': ' + captionText);
+    var sum = details.querySelector(':scope > summary');
+    if (sum) sum.setAttribute('aria-label', (sum.textContent || 'Show the numbers').trim() + ': ' + (opts.summary || captionText));
     var thead = table.createTHead().insertRow();
     columns.forEach(function (c) {
       var th = document.createElement('th');

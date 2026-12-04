@@ -229,7 +229,8 @@
       }
       function labelA(o) {
         var s = bus.get(), m = s.measure, M = MEAS[m];
-        return o.road_user + ': ' + pct1(shareA(o, m, 'adm')) + ' of admissions, ' + pct1(shareA(o, m, 'harm')) + ' ' + M.harmWords +
+        var adm = pct1(shareA(o, m, 'adm')), harm = pct1(shareA(o, m, 'harm'));
+        return dispRU(o.road_user) + ' ' + adm + ' ' + harm + ': ' + adm + ' of admissions, ' + harm + ' ' + M.harmWords +
           ', ' + M.win + (o.road_user === s.roadUser ? '. Selected.' : '. Select to compare by age.');
       }
 
@@ -280,10 +281,12 @@
         rowG.append('text').attr('class', 'c3a-name')
           .attr('x', labelW - 10).attr('y', gh / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
           .style('font-size', narrow ? '13px' : '14px').text(function (d) { return dispRU(d.road_user); });
+        rowG.each(function () { this.appendChild(document.createTextNode(' ')); });
         var barsG = rowG.append('g').attr('transform', 'translate(' + labelW + ',0)');
         barsG.append('rect').attr('class', 'c3a-grey').attr('x', 0).attr('y', 0).attr('height', bh).attr('width', 0);
         barsG.append('rect').attr('class', 'c3a-harm').attr('x', 0).attr('y', bh + inner).attr('height', bh).attr('width', 0);
         barsG.append('text').attr('class', 'c3a-gval').attr('y', bh / 2).attr('dy', '0.35em').attr('x', 6);
+        barsG.each(function () { this.appendChild(document.createTextNode(' ')); });
         barsG.append('text').attr('class', 'c3a-hval').attr('y', bh + inner + bh / 2).attr('dy', '0.35em').attr('x', 6);
         if (fits) barsG.filter(function (d, i) { return i === 0; }).each(function () {
           var b = d3.select(this);
@@ -456,6 +459,42 @@
         if (respB) respB.redraw();
       }
 
+      /* ============================================================ tables */
+      var numEl = board.querySelector('details.board-numbers');
+      var subNumEl = null;
+      function updateTables() {
+        if (!numEl) return;
+        var s = bus.get(), m = s.measure, ru = s.roadUser, M = MEAS[m];
+        Viz.fillTable(numEl, rowsA, [
+          { key: 'road_user', label: 'Road user', text: true, format: function (u) { return dispRU(u); } },
+          { key: 'adm_n', label: m === 'deaths' ? 'Admissions (2011–19)' : 'Admissions alive (2016–21)', format: function (_, o) { return int(o.row[M.adm]); } },
+          { key: 'adm_pct', label: 'Share of admissions', format: function (_, o) { return pct1(shareA(o, m, 'adm')); } },
+          { key: 'harm_n', label: m === 'deaths' ? 'Deaths in hospital (2011–19)' : 'Bed days (2016–21)', format: function (_, o) { return int(o.row[M.harm]); } },
+          { key: 'harm_pct', label: m === 'deaths' ? 'Share of deaths' : 'Share of bed days', format: function (_, o) { return pct1(shareA(o, m, 'harm')); } }
+        ], {
+          caption: 'Chart A: ' + M.subA,
+          summary: 'Part 03 — Volume vs Severity'
+        });
+        if (!subNumEl) {
+          subNumEl = document.createElement('div');
+          subNumEl.className = 'board-subtable';
+          numEl.appendChild(subNumEl);
+        }
+        var bRows = BANDS.map(function (b) { return { band: b, sel: cell(ru, b), all: cell(ALL, b) }; });
+        var bCols = m === 'deaths' ? [
+          { key: 'band', label: 'Age band', text: true, format: function (b) { return Viz.fmt.age(b); } },
+          { key: 'sel', label: plural(ru) + ' per 1,000 (95% CI)', format: function (_, r) { return okRate(r.sel) ? dp1(r.sel.died_per_1000) + ' (' + dp1(r.sel.ci_low) + '–' + dp1(r.sel.ci_high) + ')' : 'n.p.'; } },
+          { key: 'all', label: 'All road users per 1,000 (95% CI)', format: function (_, r) { return okRate(r.all) ? dp1(r.all.died_per_1000) + ' (' + dp1(r.all.ci_low) + '–' + dp1(r.all.ci_high) + ')' : 'n.p.'; } }
+        ] : [
+          { key: 'band', label: 'Age band', text: true, format: function (b) { return Viz.fmt.age(b); } },
+          { key: 'sel', label: plural(ru) + ' avg stay (days)', format: function (_, r) { return okStay(r.sel) ? dp1(r.sel.avg_stay) : 'n.p.'; } },
+          { key: 'all', label: 'All road users avg stay (days)', format: function (_, r) { return okStay(r.all) ? dp1(r.all.avg_stay) : 'n.p.'; } }
+        ];
+        Viz.fillTable(subNumEl, bRows, bCols, {
+          caption: 'Chart B: ' + subB(m, ru) + ' (n.p. = not published, too few cases)'
+        });
+      }
+
       /* ============================================================ link */
       bus.on(function (state, changed, source) {
         var mChanged = changed.indexOf('measure') >= 0, rChanged = changed.indexOf('roadUser') >= 0;
@@ -463,6 +502,7 @@
         if (rChanged && selEl.value !== state.roadUser) selEl.value = state.roadUser;
         if (mChanged) renderA(true); else if (rChanged) highlightA();
         renderB();
+        updateTables();
         setChip();
         if (source === 'init') return;
         if (mChanged) {
@@ -480,6 +520,7 @@
       /* first fill of titles and chip for the default state */
       titleElB.textContent = titleB('deaths', 'Pedestrian');
       subElB.textContent = subB('deaths', 'Pedestrian');
+      updateTables();
       setChip();
     }
   };

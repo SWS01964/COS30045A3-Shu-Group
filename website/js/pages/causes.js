@@ -35,6 +35,23 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  /* Ensure every .p-row's accessible name starts with its rendered visible text (WCAG 2.5.3). */
+  function nameRows(sel, detailFn) {
+    sel.each(function (d) {
+      var node = this;
+      var texts = node.querySelectorAll('text');
+      for (var i = 1; i < texts.length; i++) {
+        var prev = texts[i].previousSibling;
+        if (!prev || prev.nodeType !== 3) {
+          texts[i].parentNode.insertBefore(document.createTextNode(' '), texts[i]);
+        }
+      }
+      var vis = (node.textContent || '').replace(/\s+/g, ' ').trim();
+      var extra = detailFn ? detailFn(d) : '';
+      node.setAttribute('aria-label', extra ? vis + ': ' + extra : vis);
+      node.__tipNamed = false;
+    });
+  }
 
   /* ================================================================ BOARD C1 */
   function initC1(board, data) {
@@ -131,6 +148,9 @@
           })
           .text(function (d) { return sInt(d.adm) + ' (' + sp(d.share, 1) + ')'; });
       }
+      nameRows(rows, function (d) {
+        return 'Contribution ' + sInt(d.adm) + ' admissions, share of net rise ' + sp(d.share, 1);
+      });
       Viz.tooltip.bind(rows, function (d) {
         return '<strong>' + d.label + '</strong><br>Contribution: ' + sInt(d.adm) + ' admissions<br>Share of net rise: ' + sp(d.share, 1);
       });
@@ -206,6 +226,10 @@
           })
           .text(function (d) { return mode === 'share' ? sp(d.share, 1) : sInt(d.change); });
       }
+      nameRows(rows, function (d) {
+        return '2011 ' + Viz.fmt.int(d.n2011) + ' to 2021 ' + Viz.fmt.int(d.n2021) +
+          ', change ' + sInt(d.change) + ' (' + sp(d.pct, 1) + '), share of net rise ' + sp(d.share, 1);
+      });
       Viz.tooltip.bind(rows, function (d) {
         return '<strong>' + d.raw + '</strong><br>2011: ' + Viz.fmt.int(d.n2011) + ' &rarr; 2021: ' + Viz.fmt.int(d.n2021) +
           '<br>Change: ' + sInt(d.change) + ' (' + sp(d.pct, 1) + ')<br>Share of net rise: ' + sp(d.share, 1);
@@ -415,6 +439,9 @@
       rows.on('keydown', function (ev, d) {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); bus.set({ state: d.state }, 'panel-b'); }
       });
+      nameRows(rows, function (d) {
+        return '2011 ' + Viz.fmt.dp1(d.r11) + ' to 2021 ' + Viz.fmt.dp1(d.r21) + ' per 100,000, population growth ' + sp(d.popChg, 1);
+      });
       Viz.tooltip.bind(rows, function (d) {
         return '<strong>' + d.state + '</strong><br>2011: ' + Viz.fmt.dp1(d.r11) + ' &rarr; 2021: ' + Viz.fmt.dp1(d.r21) + ' per 100k<br>' +
           'Rate change: ' + sp(d.chg, 1) + ' · Pop growth: ' + sp(d.popChg, 1);
@@ -589,6 +616,10 @@
           .attr('y', rowH / 2).attr('dy', '0.35em')
           .text(function (d) { return sp(win === 'apr' ? d.apr : d.mj, 1); });
       }
+      nameRows(rows, function (d) {
+        var v = win === 'apr' ? d.apr : d.mj;
+        return 'Change vs 2019 ' + sp(v, 1) + ', gap vs comparators ' + sp(v - refV, 1) + ' percentage points';
+      });
       Viz.tooltip.bind(rows, function (d) {
         var v = win === 'apr' ? d.apr : d.mj;
         return '<strong>' + d.label + '</strong><br>Change vs 2019: ' + sp(v, 1) +
@@ -659,6 +690,10 @@
           })
           .text(function (d) { return mode === 'rise' ? sInt(d.chg) + ' (' + Viz.fmt.dp1(d.share) + '%)' : sp(d.pct21, 1); });
       }
+      nameRows(rows, function (d) {
+        return 'Apr–Dec 2019 ' + Viz.fmt.int(d.n19) + ' to 2020 ' + Viz.fmt.int(d.n20) +
+          ', Apr–Dec 2021 vs 2019 ' + sp(d.pct21, 1);
+      });
       Viz.tooltip.bind(rows, function (d) {
         return '<strong>' + d.label + '</strong><br>Apr–Dec 2019: ' + Viz.fmt.int(d.n19) + ' &rarr; 2020: ' + Viz.fmt.int(d.n20) +
           '<br>2020 change: ' + sInt(d.chg) + ' (' + Viz.fmt.dp1(d.share) + '% of rise)<br>Apr–Dec 2021 vs 2019: ' + sp(d.pct21, 1);
@@ -821,6 +856,11 @@
             return mode === 'counts' ? Viz.fmt.int(d.val) + ' (' + Viz.fmt.dp1(d.pct) + '%)' : sp(d.pct, 1);
           });
       }
+      nameRows(rows, function (d) {
+        return mode === 'counts'
+          ? Viz.fmt.int(d.val) + ' admissions (' + Viz.fmt.dp1(d.pct) + '% of +1,053 rise)'
+          : 'Per-person rise 2011–2021 ' + sp(d.pct, 1);
+      });
       Viz.tooltip.bind(rows, function (d) {
         return mode === 'counts'
           ? '<strong>' + d.label + '</strong><br>' + Viz.fmt.int(d.val) + ' admissions (' + Viz.fmt.dp1(d.pct) + '% of +1,053 rise)'
@@ -877,6 +917,9 @@
             .attr('x', function (d) { return xs(d.hi) + 8; }).attr('y', rowH / 2).attr('dy', '0.35em')
             .text(function (d) { return d.ratio.toFixed(2); });
         }
+        nameRows(rows, function (d) {
+          return 'Age-standardised ratio ' + d.ratio.toFixed(2) + ' (95% CI ' + d.lo.toFixed(2) + '–' + d.hi.toFixed(2) + '), crude ratio ' + d.crude.toFixed(2);
+        });
         Viz.tooltip.bind(rows, function (d) {
           return '<strong>' + d.label + '</strong><br>Age-standardised ratio: ' + d.ratio.toFixed(2) +
             ' (95% CI ' + d.lo.toFixed(2) + '–' + d.hi.toFixed(2) + ')<br>Crude ratio: ' + d.crude.toFixed(2);
@@ -910,6 +953,9 @@
           rows2.append('text').attr('class', 'p-bar-val').attr('x', function (d) { return xs2(d.pct) + 6; }).attr('y', rowH2 / 2).attr('dy', '0.35em')
             .text(function (d) { return Viz.fmt.dp1(d.pct) + '%'; });
         }
+        nameRows(rows2, function (d) {
+          return 'Assumed 2011 completeness ' + d.comp + '%, rise surviving ' + Viz.fmt.int(d.rem) + ' of ' + Viz.fmt.int(d.rise);
+        });
         Viz.tooltip.bind(rows2, function (d) {
           return '<strong>' + d.label + '</strong><br>Assumed 2011 completeness: ' + d.comp + '%<br>Rise surviving pop &amp; ID bounds: ' +
             Viz.fmt.int(d.rem) + ' of ' + Viz.fmt.int(d.rise) + ' (' + Viz.fmt.dp1(d.pct) + '%)';

@@ -806,6 +806,95 @@ a:hover {
 }
 .board-notes strong { color: var(--ink); }
 
+/* Accessible collapsible data tables ("Show the numbers") */
+.board-numbers {
+  margin-top: 10px;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+.board-numbers > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  list-style: none;
+}
+.board-numbers > summary::-webkit-details-marker { display: none; }
+.board-numbers > summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1;
+}
+.board-numbers[open] > summary::before { content: "\2212"; }
+.board-numbers > summary:hover { background: var(--band); }
+.board-numbers .table-wrap {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+.board-numbers .board-subtable {
+  max-width: 100%;
+}
+.board-numbers table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.board-numbers caption {
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink);
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.board-numbers th,
+.board-numbers td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+.board-numbers th[scope="row"],
+.board-numbers th.is-text,
+.board-numbers td.is-text {
+  text-align: left;
+}
+.board-numbers thead th {
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-weight: 700;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.board-numbers tbody tr:last-child th,
+.board-numbers tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 /* =============================================================== 7. Evidence Takeaway, Causes & Bridges */
 /* Compact "Why this may be happening" block (1-line summary + expandable details) */
 .chapter-why {

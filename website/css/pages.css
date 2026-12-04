@@ -360,6 +360,28 @@
   background: #FFFFFF;
   color: var(--rise);
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pin-code,
+  :root:not([data-theme="light"]) .street-pin:hover,
+  :root:not([data-theme="light"]) .street-pin:focus-visible {
+    color: #111317;
+  }
+  :root:not([data-theme="light"]) .street-pin:hover .pin-code,
+  :root:not([data-theme="light"]) .street-pin:focus-visible .pin-code {
+    background: #111317;
+    color: var(--rise);
+  }
+}
+:root[data-theme="dark"] .pin-code,
+:root[data-theme="dark"] .street-pin:hover,
+:root[data-theme="dark"] .street-pin:focus-visible {
+  color: #111317;
+}
+:root[data-theme="dark"] .street-pin:hover .pin-code,
+:root[data-theme="dark"] .street-pin:focus-visible .pin-code {
+  background: #111317;
+  color: var(--rise);
+}
 .pin-tip {
   white-space: nowrap;
 }

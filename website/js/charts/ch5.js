@@ -548,6 +548,63 @@
         hostB.setAttribute('aria-label', describeB(v));
       }
 
+      /* ============================================================ tables */
+      var numEl = board.querySelector('details.board-numbers');
+      var subNumEl = null;
+      function updateTables() {
+        if (!numEl) return;
+        var s = bus.get(), av = s.aView, bv = s.bView;
+        if (av === 'rate') {
+          var rRows = rateYears.map(function (yr) {
+            var f = rowAt(FN, yr), n = rowAt(NI, yr);
+            return { year: yr, fn_rate: f.hosp_per_100k, fn_hosp: f.hosp, ni_rate: n.hosp_per_100k, ni_hosp: n.hosp };
+          });
+          Viz.fillTable(numEl, rRows, [
+            { key: 'year', label: 'Year', format: function (v) { return String(v); } },
+            { key: 'fn_rate', label: 'First Nations per 100,000', format: dp1 },
+            { key: 'fn_hosp', label: 'First Nations admissions', format: int },
+            { key: 'ni_rate', label: 'Non-Indigenous per 100,000', format: dp1 },
+            { key: 'ni_hosp', label: 'Non-Indigenous admissions', format: int }
+          ], {
+            caption: 'Chart A: Recorded crash hospitalisations per 100,000 people, First Nations vs non-Indigenous (' + rateYears.join(', ') + ')',
+            summary: 'Part 05 — Who Carries the Burden'
+          });
+        } else {
+          var iRows = years.map(function (yr) {
+            var f = rowAt(FN, yr), n = rowAt(NI, yr);
+            return {
+              year: yr,
+              fn_hosp: f.hosp, fn_idx: f.hosp / base[FN].hosp * 100,
+              ni_hosp: n.hosp, ni_idx: n.hosp / base[NI].hosp * 100
+            };
+          });
+          Viz.fillTable(numEl, iRows, [
+            { key: 'year', label: 'Year', format: function (v) { return String(v); } },
+            { key: 'fn_hosp', label: 'First Nations admissions', format: int },
+            { key: 'fn_idx', label: 'First Nations index (2011=100)', format: dp1 },
+            { key: 'ni_hosp', label: 'Non-Indigenous admissions', format: int },
+            { key: 'ni_idx', label: 'Non-Indigenous index (2011=100)', format: dp1 }
+          ], {
+            caption: 'Chart A: Annual crash hospitalisations indexed to ' + Y0 + ' = 100, First Nations vs non-Indigenous (' + Y0 + '–' + Y1 + ')',
+            summary: 'Part 05 — Who Carries the Burden'
+          });
+        }
+        if (!subNumEl) {
+          subNumEl = document.createElement('div');
+          subNumEl.className = 'board-subtable';
+          numEl.appendChild(subNumEl);
+        }
+        Viz.fillTable(subNumEl, ITEMS[bv], [
+          { key: 'label', label: bv === 'road_user' ? 'Road user' : 'Remoteness', text: true },
+          { key: 'fn_share', label: 'First Nations share', format: function (_, it) { return pct1(it.g[FN].share); } },
+          { key: 'fn_hosp', label: 'First Nations admissions', format: function (_, it) { return int(it.g[FN].hosp); } },
+          { key: 'ni_share', label: 'Non-Indigenous share', format: function (_, it) { return pct1(it.g[NI].share); } },
+          { key: 'ni_hosp', label: 'Non-Indigenous admissions', format: function (_, it) { return int(it.g[NI].hosp); } }
+        ], {
+          caption: 'Chart B: ' + subB(bv)
+        });
+      }
+
       /* ============================================================ link */
       var respA = null, respB = null;
       bus.on(function (state, changed, source) {
@@ -556,6 +613,7 @@
         if (bC) segB.set(state.bView, true);
         if (aC) { updateTextA(); animA = true; if (respA) respA.redraw(); }
         if (bC) { updateTextB(); animB = true; Viz.tooltip.hide(); if (respB) respB.redraw(); }
+        if (aC || bC) updateTables();
         if (fC) syncFocus();
         setChip();
         if (source === 'init') return;
@@ -572,7 +630,7 @@
       });
 
       /* first fill of text, chip and focus state for the default view, then the charts */
-      updateTextA(); updateTextB(); setChip(); syncFocus();
+      updateTextA(); updateTextB(); updateTables(); setChip(); syncFocus();
       respA = Viz.responsive(hostA, function (w) { drawA(w); });
       respB = Viz.responsive(hostB, function (w) { drawB(w); });
     }

@@ -390,6 +390,44 @@
         titleB.textContent = who(c) + ': ' + fmt.int(c.series[0]) + ' admitted in 2011, ' + fmt.int(c.series[10]) + ' in 2021';
       }
 
+      /* ============================================================== tables */
+      var numEl = board.querySelector('details.board-numbers');
+      var subNumEl = null;
+      function updateTables() {
+        if (!numEl) return;
+        var st = bus.get(), mode = st.mode, c = sel();
+        var colsA = [{ key: 'ru', label: 'Road user', text: true, format: function (ru) { return dispRU(ru); } }].concat(
+          AGES.map(function (age) {
+            return {
+              key: age,
+              label: ageLabel(age),
+              format: function (_, r) {
+                var cell = cellAt(r.ru, age);
+                return sp(val(cell, mode)) + (cell.low ? '*' : '');
+              }
+            };
+          })
+        );
+        Viz.fillTable(numEl, ROWS.map(function (ru) { return { ru: ru }; }), colsA, {
+          caption: 'Chart A: Percentage change in ' + (mode === 'pp' ? 'admissions per 100,000 people' : 'yearly admissions') +
+            ' by road user and age band, 2011–13 to 2019–21 (* under 30 admissions/yr)',
+          summary: 'Part 02 — Who Is Getting Hurt'
+        });
+        if (!subNumEl) {
+          subNumEl = mk('div', 'board-subtable');
+          numEl.appendChild(subNumEl);
+        }
+        var rowsB = YEARS.map(function (yr, i) { return { year: yr, adm: c.series[i] }; });
+        Viz.fillTable(subNumEl, rowsB, [
+          { key: 'year', label: 'Year', format: function (v) { return String(v); } },
+          { key: 'adm', label: 'Admissions', format: function (v) { return fmt.int(v); } }
+        ], {
+          caption: 'Chart B: Yearly admissions for ' + LOWER[c.ru] + ' ' + ageWords(c.age) + ', 2011–2021 (2011–13 avg ' +
+            fmt.dp(c.a0, 1) + '; 2019–21 avg ' + fmt.dp(c.a1, 1) +
+            (mode === 'pp' ? '; per 100,000: ' + per100(c.r0) + ' to ' + per100(c.r1) : '') + ')'
+        });
+      }
+
       /* ================================================================ link */
       function setChip(st) {
         var c = cellAt(st.roadUser, st.age);
@@ -408,6 +446,7 @@
         if (modeChanged) { paintCells(true); drawLegend(lastWA); }
         if (cellChanged) { paintSelection(); textB(); updateB(true); }
         else updateB(false);
+        updateTables();
         /* the receiving panel flashes */
         if (cellChanged) { if (source !== 'panel-a') Viz.flash(panelA); if (source === 'panel-a' || source === 'controls') Viz.flash(panelB); }
         if (modeChanged) { Viz.flash(panelA); Viz.flash(panelB); }
@@ -421,7 +460,7 @@
       Viz.responsive(chartA, function (w) { buildA(w); });
       Viz.responsive(chartB, function (w) { buildB(w); updateB(false); });
       Viz.onThemeChange(function () { if (lastWA) { buildA(lastWA); } });
-      setChip(st0); textA();
+      setChip(st0); textA(); updateTables();
     }
   };
 })();

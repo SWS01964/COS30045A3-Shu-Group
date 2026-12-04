@@ -17,6 +17,22 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  function nameRows(sel, detailFn) {
+    sel.each(function (d) {
+      var node = this;
+      var texts = node.querySelectorAll('text');
+      for (var i = 1; i < texts.length; i++) {
+        var prev = texts[i].previousSibling;
+        if (!prev || prev.nodeType !== 3) {
+          texts[i].parentNode.insertBefore(document.createTextNode(' '), texts[i]);
+        }
+      }
+      var vis = (node.textContent || '').replace(/\s+/g, ' ').trim();
+      var extra = detailFn ? detailFn(d) : '';
+      node.setAttribute('aria-label', extra ? vis + ': ' + extra : vis);
+      node.__tipNamed = false;
+    });
+  }
   function loadResearch(names) {
     var out = { __errors: [] };
     return Promise.all(names.map(function (name) {
@@ -369,6 +385,15 @@
         }
       });
 
+      nameRows(rows, function (d) {
+        var base = 'Group burden ' + Viz.fmt.int(d.adm) + ' admissions, ' + Viz.fmt.int(d.bed) + ' bed days/yr';
+        if (!d.scenKey) return base + ', no admissions scenario';
+        var sc = scen[d.scenKey + '|' + reach], cs = costMap[d.scenKey + '|' + reach];
+        return base + ', at ' + (reach === '0.25' ? '25%' : '50%') + ' reach ' +
+          Viz.fmt.int(num(sc.adm_averted_low)) + '–' + Viz.fmt.int(num(sc.adm_averted_high)) + ' admissions (' +
+          Viz.fmt.dp1(num(sc.pct_of_national_adm_low)) + '–' + Viz.fmt.dp1(num(sc.pct_of_national_adm_high)) + '% of national), $' +
+          Math.round(num(cs['soc_low_$m'])) + '–' + Math.round(num(cs['soc_high_$m'])) + 'm social cost averted';
+      });
       Viz.tooltip.bind(rows, function (d) {
         var base = '<strong>' + d.label + '</strong><br>Group burden: ' + Viz.fmt.int(d.adm) + ' admissions · ' + Viz.fmt.int(d.bed) + ' bed days/yr';
         if (!d.scenKey) return base + '<br><em>No scenario (effect not measured for admissions)</em>';
@@ -426,6 +451,9 @@
         rows.append('text').attr('class', 'p-bar-val').attr('x', function (d) { return xs(d.adm) + 6; }).attr('y', rowH / 2).attr('dy', '0.35em')
           .text(function (d) { return Viz.fmt.int(d.adm) + ' (' + Viz.fmt.dp1(d.pct) + '%)'; });
       }
+      nameRows(rows, function (d) {
+        return Viz.fmt.int(d.adm) + ' admissions/yr (' + Viz.fmt.dp1(d.pct) + '% of 39,598)';
+      });
       Viz.tooltip.bind(rows, function (d) {
         return '<strong>' + d.label + '</strong><br>' + Viz.fmt.int(d.adm) + ' admissions/yr (' + Viz.fmt.dp1(d.pct) + '% of 39,598)';
       });
@@ -722,6 +750,10 @@
           }
         });
       }
+      nameRows(rows, function (d) {
+        return '2019–21 average ' + Viz.fmt.int(d.base) + '/yr, 2031 at constant rates ' + Viz.fmt.int(d.p31) + '/yr (+' + Viz.fmt.dp1(d.chg) + '%)' +
+          (d.lo ? ', ABS range ' + Viz.fmt.int(d.lo) + '–' + Viz.fmt.int(d.hi) : '');
+      });
       Viz.tooltip.bind(rows, function (d) {
         return '<strong>' + d.label + '</strong><br>2019–21 average: ' + Viz.fmt.int(d.base) + '/yr<br>' +
           '2031 at constant rates: ' + Viz.fmt.int(d.p31) + '/yr (+' + Viz.fmt.dp1(d.chg) + '%)' +
