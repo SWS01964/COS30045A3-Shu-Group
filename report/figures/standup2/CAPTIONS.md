@@ -4,7 +4,7 @@
 
 | # | File | Caption |
 |---|---|---|
-| P1 | `P1_concept.svg` | **Concept sketches.** Three rough ideas drawn before any code: (a) the two-chapter scroll narrative, (b) an indexed line with two series diverging from 2011 = 100, and (c) a road-user × age heatmap with the "hot" older-cyclist cell circled. Source: the ASCII sketches in `CLAUDE_CONTEXT/FOCUS_2_IDEAS.md`, redrawn. |
+| P1 | `P1_concept.svg` | **Concept sketches.** Three rough ideas drawn before any code: (a) the two-chapter scroll narrative, (b) an indexed line with two series diverging from 2011 = 100, and (c) a road-user × age heatmap with the "hot" older-cyclist cell circled. Source: the team's early ASCII sketches, redrawn. |
 | P2 | `P2_wireframe_desktop.svg` | **Low-fidelity wireframe — overall page (desktop).** Masthead, Chapter 1 (prose + unit chart + prose + indexed line chart), Chapter 2 (prose + heatmap), About, footer. Prose column 760px, figures 980px, both centred with 16px gutters. |
 | P3 | `P3_wireframe_chapters.svg` | **Wireframe detail — Chapter 1 and Chapter 2 figures.** Placement of the Counts/Per-person toggle, the "Find yourself" selector panel, the sentence callout, the colour legend, the linked trend block, and the three severity panels. |
 | P4 | `P4_wireframe_mobile.svg` | **Low-fidelity wireframe — mobile (375px).** Single stacked column; charts reflow for narrow width; age labels stack in the heatmap; data tables scroll inside their own container. |

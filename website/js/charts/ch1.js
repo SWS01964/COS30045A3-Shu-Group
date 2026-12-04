@@ -1,5 +1,4 @@
 /* ch1.js: Chapter 1 board (A: indexed lines, 2011 = 100; B: unit chart for the year chosen with the arrows).
-   OWNED BY THE CHAPTER 1 AGENT.
    Interface: window.Charts['ch1'] = { init(boardEl, data) }
    Data: ch1_trend (year, hosp, road_deaths, population, hosp_per_100k, deaths_per_100k, hosp_per_death, series_note).
    Indexes (2011 = 100) are computed here, for presentation only. State: Viz.bus({ mode, year }). */

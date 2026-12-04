@@ -1,6 +1,6 @@
 # Key numbers: Beyond the Road Toll
 
-Every number quoted in `report/STORYBOARD.md` and the Chapter 5 numbers in `CLAUDE_CONTEXT/REBUILD_PLAN.md` §2 and §6, traced to `data/processed/*.csv` (or to `data/supplementary/SOURCES.md` where marked CITED). Values are computed with pandas; the helper script is `/private/tmp/claude-501/-Users-tritran2411-Desktop-COS30045A3-Shu-Group/f120d774-ff5a-4cd8-bf80-3d957513403b/scratchpad/build_key_numbers.py`.
+Every number quoted in `report/STORYBOARD.md` and the Chapter 5 numbers in the team's rebuild plan (§2 and §6), traced to `data/processed/*.csv` (or to `data/supplementary/SOURCES.md` where marked CITED). Values are computed with pandas.
 
 ## Summary
 

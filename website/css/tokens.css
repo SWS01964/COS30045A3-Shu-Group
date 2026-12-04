@@ -1,4 +1,4 @@
-/* tokens.css (orchestrator-owned). Values from report/LAYOUT_SPEC.md.
+/* tokens.css (shared). Values from report/LAYOUT_SPEC.md.
    Dark values are the dark-mode equivalents; charts should use var(--token)
    in style attributes so they follow the theme automatically. */
 :root {

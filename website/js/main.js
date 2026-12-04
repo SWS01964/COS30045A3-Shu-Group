@@ -1,4 +1,4 @@
-/* main.js: boot sequence. OWNED BY THE ORCHESTRATOR.
+/* main.js: boot sequence.
    load data -> fillProse -> init every board -> scroll-spy.
    A chart that throws is logged and skipped; the rest of the page carries on. */
 (function () {

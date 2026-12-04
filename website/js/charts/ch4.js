@@ -1,4 +1,4 @@
-/* ch4.js: Chapter 4 board, "The lockdown test". OWNED BY THE CHAPTER 4 AGENT.
+/* ch4.js: Chapter 4 board, "The lockdown test".
    Two linked panels share one state { roadUser, month } through Viz.bus:
      A  #ch4-a  monthly line, January to December, for the selected road user
                 (2020 and 2019 against the 2015-19 band). Click, tap or arrow keys set the month.

@@ -1,5 +1,4 @@
 /* ch3.js: Chapter 3 board (A: paired bars, the five main road users; B: dot plot by age band).
-   OWNED BY THE CHAPTER 3 AGENT.
    Interface: window.Charts['ch3'] = { init(boardEl, data) }
    Data: severity (view = "age" only). Shares = road-user row / "All road users" row, category "All ages".
    Windows: deaths in hospital 2011-19 (cases_1119, died_1119); bed days and stays 2016-21 (hosp_1621, beds_1621, avg_stay).

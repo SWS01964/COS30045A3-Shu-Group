@@ -1,4 +1,4 @@
-/* components.css (orchestrator-owned): link flash, controls (segmented, select), tooltip,
+/* components.css (shared): link flash, controls (segmented, select), tooltip,
    details/table (inside .board-data). Chapter-specific styling goes in css/chN.css. */
 
 /* ---- link feedback: the receiving panel's title flashes for 600ms (Viz.flash) ---- */

@@ -1394,7 +1394,7 @@ multi_vehicle = collision with a car, heavy vehicle, motorbike, cyclist, pedestr
 
 </details>
 
-## Check 3b (added by the orchestrator, 2026-12-02). Per-person rates by state of residence
+## Check 3b (added 2026-12-02). Per-person rates by state of residence
 
 **Question.** Check 3 found admissions excluding NSW and Vic rose 38.9%. Is that a real per-person rise, or population growth?
 **Method.** State workbook annual admissions (Check 3, `processing/research_checks/out/c3_state_annual.csv`) divided by ABS ERP at 30 June, total persons by state (`data/supplementary/raw/ABS_ERP_Q_states_total_2011Q2-2021Q2.csv`, ABS Data API dataflow `ABS:ERP_Q(1.0.0)`, key `1.3.TOT.1+2+3+4+5+6+7+8.Q`, pulled 2026-12-02). Per 100,000. State counts exclude deaths within 30 days and are by residence.

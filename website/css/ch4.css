@@ -1,4 +1,4 @@
-/* ch4.css: owned by the Chapter 4 agent. Every rule scoped under #ch4. */
+/* ch4.css: Chapter 4 styles. Every rule scoped under #ch4. */
 
 /* ---- Explore bar: road user is a segmented group wide, a select when narrow ---- */
 #ch4 .c4-user, #ch4 .c4-month { gap: 6px 8px; }

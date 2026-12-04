@@ -1,6 +1,6 @@
 # Citation check for research chapters 1 to 4
 
-Checked 2 Dec 2026. Method: source opened by curl, Wayback copy, WebFetch, Crossref or Europe PMC. "Search-summary" means a web-search engine summarised the page and I could not open it myself; that does not meet the [V] rule, so those items are marked PARTIAL or UNREACHABLE. Chapter files were not edited.
+Checked 2 Dec 2026. Method: source opened by curl, Wayback copy, a page-fetch tool, Crossref or Europe PMC. "Search-summary" means a web-search engine summarised the page and I could not open it myself; that does not meet the [V] rule, so those items are marked PARTIAL or UNREACHABLE. Chapter files were not edited.
 
 ## 1. Summary
 

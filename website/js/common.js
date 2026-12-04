@@ -1,5 +1,5 @@
 /* common.js: shared helpers, namespace window.Viz.
-   OWNED BY THE ORCHESTRATOR. Chapter agents: request changes, do not edit.
+   Shared by every board; chapter code should not edit it.
 
    Contents
      Viz.FILES, Viz.loadAll()            CSV loader with type coercion
@@ -16,7 +16,7 @@
      Viz.onThemeChange(cb)               light/dark switch
      Viz.announce(text)                  the page's single polite live region (status messages)
      Viz.a11y.watch(chartHost)           keeps a .fig-chart's role/aria-hidden consistent (see below)
-     Viz.placeholder(figEl, id)          temporary chart placeholder (chapter agents delete the call)
+     Viz.placeholder(figEl, id)          temporary chart placeholder (delete the call once the real chart is drawn)
      Viz.bus(initialState)               tiny shared state for one board's two linked panels:
                                            bus.get()               -> shallow copy of the state
                                            bus.set(patch, source)  -> merges patch; listeners fire only if a value changed (===)
@@ -613,8 +613,8 @@
   };
 
   /* -------------------------------------------------------------- placeholder */
-  /* Temporary placeholder so every figure proves its wiring. Chapter agents
-     delete the Viz.placeholder() call when they draw the real chart.
+  /* Temporary placeholder so every figure proves its wiring. Each chapter
+     deletes the Viz.placeholder() call when it draws the real chart.
      Returns {setText(str)}. */
   Viz.placeholder = function (figEl, id, text) {
     var host = figEl.querySelector('.fig-chart');

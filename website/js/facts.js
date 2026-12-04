@@ -1,4 +1,4 @@
-/* facts.js: registry of prose numbers. OWNED BY THE ORCHESTRATOR.
+/* facts.js: registry of prose numbers.
 
    Every number in the body copy, standfirsts and What-to-know boxes is written in
    index.html as   <span data-fill="key">fallback</span>
@@ -14,8 +14,8 @@
    Chapter 5 rates and populations come from ch5_first_nations_trend.csv (computed in KNIME from the ABS First Nations population).
 
    To add a number: add <span data-fill="new_key">value</span> in the HTML and
-   one line here. Formatters and row lookups come from common.js (Viz.fmt, Viz.find). Chapter agents may use data-fill inside their own section: send the
-   registry line to the orchestrator (or put it in your chN.js via Facts.register). */
+   one line here. Formatters and row lookups come from common.js (Viz.fmt, Viz.find). Chapter code may use data-fill inside its own section: add the
+   registry line here (or put it in your chN.js via Facts.register). */
 (function () {
   'use strict';
   var Facts = (window.Facts = window.Facts || {});

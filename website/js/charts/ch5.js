@@ -1,5 +1,4 @@
 /* ch5.js: Chapter 5 board (A: two lines, First Nations vs non-Indigenous; B: paired horizontal bars of within-group shares).
-   OWNED BY THE CHAPTER 5 AGENT.
    Interface: window.Charts['ch5'] = { init(boardEl, data) }
    Data: ch5_first_nations_trend (year, status, hosp, bed_days, population, hosp_per_100k; the population and the rate exist
          only for 2011, 2016 and 2021, blanks load as null) and ch5_first_nations_profile (view = road_user | remoteness, pooled 2016-21).

@@ -1,4 +1,4 @@
-/* ch3.css: owned by the Chapter 3 agent. Every rule is scoped under #ch3. */
+/* ch3.css: Chapter 3 styles. Every rule is scoped under #ch3. */
 
 #ch3 {
   /* text colour on top of the grey (--context) bar: ink in light, dark paper in dark (contrast >= 4.5) */

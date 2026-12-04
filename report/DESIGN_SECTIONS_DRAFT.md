@@ -1,7 +1,7 @@
 # Design Sections — Draft (Week 11)
 
 *Beyond the Road Toll* — hospitalised road-crash injuries in Australia, 2011–2021.
-Stand Up 2 checkpoint draft. Written against the live site in `website/` (Phase 1 build) and the canonical figures in `CLAUDE_CONTEXT/STANDUP2_PLAN.md` §5.
+Stand Up 2 checkpoint draft. Written against the live site in `website/` (Phase 1 build) and the canonical figures in the team's Stand Up 2 plan (§5).
 
 **Figures referenced here are the Week 11 prototype pack (P1–P8) in `report/figures/standup2/`.**
 

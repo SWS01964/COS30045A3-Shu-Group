@@ -1,4 +1,4 @@
-/* ch1.css: owned by the Chapter 1 agent. Every rule is scoped under #ch1. */
+/* ch1.css: Chapter 1 styles. Every rule is scoped under #ch1. */
 
 /* ---------- panel A: indexed lines ---------- */
 #ch1 #ch1-a .panel-chart { overflow: visible; }

@@ -1,4 +1,4 @@
-/* ch2.js: Chapter 2 board, "Road injury is getting older". OWNED BY THE CHAPTER 2 AGENT.
+/* ch2.js: Chapter 2 board, "Road injury is getting older".
    Two linked panels share one state { roadUser, age, mode } through Viz.bus:
      A  #ch2-a  heatmap, road user x age band, % change on 3-year averages (Counts or Per person),
                 low counts hatched. Click, tap or arrow keys + Enter select a cell.

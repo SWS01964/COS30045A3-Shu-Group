@@ -1,6 +1,6 @@
 # Layout spec: Beyond the Road Toll (single source for wireframes and the website)
 
-2026-11-27. Both the wireframes (B3) and the site skeleton (C1) follow this file. The content comes from `report/STORYBOARD.md` v2 (headlines approved by the user on 2026-11-27).
+2026-11-27. Both the wireframes (B3) and the site skeleton (C1) follow this file. The content comes from `report/STORYBOARD.md` v2 (headlines approved by the team on 2026-11-27).
 
 ## Page model
 - **One long-form article page.** It's a newspaper data story, not a dashboard: one column of text, with charts set into the flow.

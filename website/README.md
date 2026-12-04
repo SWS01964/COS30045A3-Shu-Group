@@ -3,19 +3,19 @@
 A static, single-page D3 v7 data story (COS30045). Plain HTML, CSS and JS: no build step, no CDN at runtime, all paths relative. Source of truth for layout is `report/LAYOUT_SPEC.md`; copy is `report/STORYBOARD.md` v2; numbers are traced in `data/processed/KEY_NUMBERS.md`.
 
 ## Structure
-Source of truth for page structure and copy: `CLAUDE_CONTEXT/DASHBOARD_PLAN.md` (§2 copy, §3 board component). Numbers are traced in `data/processed/KEY_NUMBERS.md`.
+Page structure and copy follow the team's dashboard plan (§2 copy, §3 board component). Numbers are traced in `data/processed/KEY_NUMBERS.md`.
 ```
 index.html            hero + Five findings, five <section class="board" id="ch1..ch5">, closing, methods, downloads
-css/tokens.css        :root tokens, light + dark (incl. --board-tint, --panel)   (shell agent)
-css/base.css          reset, typography, focus rings, reduced motion              (shell agent)
-css/layout.css        masthead, sticky nav, hero, boards (band, header, Explore bar, grid, panels), closing, methods (shell agent)
-css/components.css    link flash, segmented buttons and selects (>= 44px), tooltip, details/table (shell agent)
-css/ch1.css..ch5.css  one per chapter, scoped under #chN                          (chapter agents)
+css/tokens.css        :root tokens, light + dark (incl. --board-tint, --panel)   (shared)
+css/base.css          reset, typography, focus rings, reduced motion              (shared)
+css/layout.css        masthead, sticky nav, hero, boards (band, header, Explore bar, grid, panels), closing, methods (shared)
+css/components.css    link flash, segmented buttons and selects (>= 44px), tooltip, details/table (shared)
+css/ch1.css..ch5.css  one per chapter, scoped under #chN                          (per chapter)
 js/vendor/d3.min.js   D3 7.9.0 (local copy)
-js/common.js          window.Viz: loader, formatters, tooltip, responsive, segmented, fillTable, tokens, bus, flash (shell agent)
-js/facts.js           window.Facts: data-fill registry + fillProse()              (shell agent)
-js/main.js            boot: load data -> fillProse -> init boards -> a11y watch -> scroll-spy (shell agent)
-js/charts/ch1..ch5.js one module per chapter: window.Charts['chN']                (chapter agents)
+js/common.js          window.Viz: loader, formatters, tooltip, responsive, segmented, fillTable, tokens, bus, flash (shared)
+js/facts.js           window.Facts: data-fill registry + fillProse()              (shared)
+js/main.js            boot: load data -> fillProse -> init boards -> a11y watch -> scroll-spy (shared)
+js/charts/ch1..ch5.js one module per chapter: window.Charts['chN']                (per chapter)
 data/*.csv            the 7 contract CSVs (copied by sync_data.sh)
 ```
 
@@ -28,9 +28,9 @@ python3 -m http.server 8000
 ```
 
 ## FILE OWNERSHIP RULES
-- **Shell agent / orchestrator:** `index.html` (head, hero, nav, closing, methods, downloads, footer, and the board header copy), `css/{tokens,base,layout,components}.css`, `js/{common,facts,main}.js`, `sync_data.sh`, `data/`.
-- **Chapter N agent (1 to 5):** `js/charts/chN.js`, `css/chN.css` (scope every rule under `#chN`), and markup only inside `section#chN .board-explore` and `.board-grid` (controls, panel titles/subtitles/aria-labels). Do not change the headline, kicker or topic sentences; copy changes go through Opus.
-- Need a helper, token or new `data-fill` key? Ask the shell agent (or call `Facts.register` from your chN.js). Do not fork shared helpers. No external requests, frameworks or new vendor files.
+- **Shared files (one owner):** `index.html` (head, hero, nav, closing, methods, downloads, footer, and the board header copy), `css/{tokens,base,layout,components}.css`, `js/{common,facts,main}.js`, `sync_data.sh`, `data/`.
+- **Chapter N files (1 to 5):** `js/charts/chN.js`, `css/chN.css` (scope every rule under `#chN`), and markup only inside `section#chN .board-explore` and `.board-grid` (controls, panel titles/subtitles/aria-labels). Do not change the headline, kicker or topic sentences; copy changes go through the shared-file owner.
+- Need a helper, token or new `data-fill` key? Ask the shared-file owner (or call `Facts.register` from your chN.js). Do not fork shared helpers. No external requests, frameworks or new vendor files.
 
 ## Board module interface
 ```js

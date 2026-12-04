@@ -1,4 +1,4 @@
-/* ch5.css: owned by the Chapter 5 agent. Every rule scoped under #ch5.
+/* ch5.css: Chapter 5 styles. Every rule scoped under #ch5.
    First Nations = --accent2 ; non-Indigenous = --context. No alarm colours in this chapter. */
 
 #ch5 [hidden] { display: none !important; }

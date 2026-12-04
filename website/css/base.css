@@ -1,4 +1,4 @@
-/* base.css (orchestrator-owned): reset, typography, focus rings, reduced motion. */
+/* base.css (shared): reset, typography, focus rings, reduced motion. */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
