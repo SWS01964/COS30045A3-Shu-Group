@@ -27,3 +27,8 @@ __pycache__/
 
 # Local backups
 /_backup/
+
+# Design Book is submitted separately, not kept in the repo
+/report/design_book/
+/report/design_book_template.md
+/report/design_template_template.md
