@@ -224,7 +224,8 @@
             A.hoverRule.style('display', null).attr('transform', 'translate(' + x(i + 1) + ',0)');
             Viz.tooltip.show(tipA(i), e.clientX, e.clientY, A.hit.node());
           })
-          .on('pointerleave', function () {
+          .on('pointerleave', function (e) {
+            if (e.pointerType === 'touch') return; /* a tap ends with pointerleave: keep its tooltip */
             A.hover = null; A.hoverRule.style('display', 'none');
             if (document.activeElement !== A.hit.node()) Viz.tooltip.hide();
           })

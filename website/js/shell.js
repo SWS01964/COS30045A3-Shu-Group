@@ -147,7 +147,7 @@
           { kind: 'secondary', label: '01 · Shift-share decomposition', detail: '93% population', href: 'causes.html#c1' },
           { kind: 'secondary', label: '02 · State counting rules', detail: '+21% outside NSW/Vic', href: 'causes.html#c2' },
           { kind: 'secondary', label: '03 · April 2020 comparators', detail: '70% cycling falls', href: 'causes.html#c3' },
-          { kind: 'secondary', label: '04 · First Nations bounds', detail: '57–76% survives', href: 'causes.html#c4' }
+          { kind: 'secondary', label: '04 · First Nations bounds', detail: '25–76% remains', href: 'causes.html#c4' }
         ]
       }
     ]

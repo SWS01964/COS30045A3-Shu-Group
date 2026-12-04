@@ -161,12 +161,12 @@
           return 'Older ' + lower(plural(ru)) + ' who survive stay ' + int(s.avg_stay) + ' days, against ' +
             int(a.avg_stay) + ' for all road users aged 75+';
         }
-        return plural(ru) + ' by age: average stay of people who left hospital alive, against all road users';
+        return plural(ru) + ' by age: average stay in admissions where the patient left alive, against all road users';
       }
       function subB(m, ru) {
         return m === 'deaths'
           ? 'Deaths in hospital per 1,000 admitted, by age band · ' + lower(plural(ru)) + ' vs all road users · 2011' + EN + '19 · lines are 95% intervals'
-          : 'Average stay in days of people who left hospital alive, by age band · ' + lower(plural(ru)) + ' vs all road users · 2016' + EN + '21';
+          : 'Average stay in days, admissions where the patient left alive, by age band · ' + lower(plural(ru)) + ' vs all road users · 2016' + EN + '21';
       }
       function summaryA(m) {
         var M = MEAS[m];
@@ -183,8 +183,8 @@
           return Viz.fmt.age(b) + ': ' + lower(plural(ru)) + ' ' + f(s) + ', all road users ' + f(a);
         });
         return 'Dot plot by age band comparing ' + lower(plural(ru)) + ' (filled dots) with all road users (open dots). ' +
-          (m === 'deaths' ? 'Deaths in hospital per 1,000 people admitted, 2011' + EN + '19, with 95% intervals; cells with too few cases are not drawn. '
-            : 'Average hospital stay in days for people who left hospital alive, 2016' + EN + '21; cells with too few cases are not drawn. ') +
+          (m === 'deaths' ? 'Deaths in hospital per 1,000 admissions, 2011' + EN + '19, with 95% intervals; cells with too few cases are not drawn. '
+            : 'Average hospital stay in days for admissions where the patient left alive, 2016' + EN + '21; cells with too few cases are not drawn. ') +
           parts.join('; ') + '.';
       }
 
@@ -224,7 +224,7 @@
         var m = bus.get().measure, M = MEAS[m], r = o.row;
         var t = '<strong>' + o.road_user + '</strong><br>Admissions ' + M.win + ': ' + int(r[M.adm]) + ' (' + pct1(shareA(o, m, 'adm')) + ')';
         t += '<br>' + (m === 'deaths' ? 'Died in hospital' : 'Bed days') + ': ' + int(r[M.harm]) + ' (' + pct1(shareA(o, m, 'harm')) + ')';
-        if (m === 'days') t += '<br><span style="opacity:.85">Admissions here are people who left hospital alive</span>';
+        if (m === 'days') t += '<br><span style="opacity:.85">Counts only admissions where the patient left alive</span>';
         return t;
       }
       function labelA(o) {
@@ -358,7 +358,7 @@
               int(r.died_1119) + ' deaths of ' + int(r.cases_1119) + ' admitted, 2011' + EN + '19';
           } else {
             t += dp1(r.avg_stay) + ' days on average<br>' + int(r.beds_1621) + ' bed days, ' + int(r.hosp_1621) +
-              ' people who left hospital alive, 2016' + EN + '21';
+              ' admissions where the patient left alive, 2016' + EN + '21';
           }
         });
         return t;
@@ -403,8 +403,8 @@
           .attr('x', xs).attr('y', plotH + 18).attr('text-anchor', 'middle').text(function (t) { return t; });
         plot.append('text').attr('class', 'c3-axis-title').attr('x', pw / 2).attr('y', plotH + 38).attr('text-anchor', 'middle')
           .text(m === 'deaths'
-            ? (narrow ? 'Died per 1,000 admitted, 2011' + EN + '19' : 'Died in hospital per 1,000 people admitted (2011' + EN + '19)')
-            : (narrow ? 'Average stay (days), 2016' + EN + '21' : 'Average stay in days, people who left hospital alive (2016' + EN + '21)'));
+            ? (narrow ? 'Died per 1,000 admitted, 2011' + EN + '19' : 'Died in hospital per 1,000 admissions (2011' + EN + '19)')
+            : (narrow ? 'Average stay (days), 2016' + EN + '21' : 'Average stay in days, admissions where the patient left alive (2016' + EN + '21)'));
 
         var rowG = plot.selectAll('g.c3b-row').data(bands).join('g').attr('class', 'c3b-row')
           .attr('transform', function (d, i) { return 'translate(0,' + (i * rp + rp / 2 + (i === lastI ? annH : 0)) + ')'; });
