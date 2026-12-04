@@ -1,0 +1,64 @@
+/* ch4.css: owned by the Chapter 4 agent. Every rule scoped under #ch4. */
+
+/* ---- Explore bar: road user is a segmented group wide, a select when narrow ---- */
+#ch4 .c4-user, #ch4 .c4-month { gap: 6px 8px; }
+#ch4 .c4-seg { display: none; }
+#ch4 .c4-seg button { padding: 0 9px; font-size: 12.5px; white-space: nowrap; }
+#ch4 .c4-user-select, #ch4 .c4-month-select { min-width: 112px; }
+@media (min-width: 1000px) {
+  #ch4 .c4-seg { display: inline-flex; flex-wrap: nowrap; }
+  #ch4 .c4-user-select { display: none; }
+}
+@media (max-width: 599px) {
+  #ch4 .c4-user, #ch4 .c4-month { flex: 1 1 100%; }
+  #ch4 .c4-user-select, #ch4 .c4-month-select { flex: 1 1 auto; }
+}
+
+/* ---- shared chart marks ---- */
+#ch4 .c4-grid { stroke: var(--rule); stroke-width: 1; opacity: 0.8; }
+#ch4 .c4-zero { stroke: var(--ink); stroke-width: 1.5; opacity: 0.85; }
+#ch4 .c4-ylab, #ch4 .c4-hint { font-size: 12px; fill: var(--muted); }
+#ch4 .c4-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+#ch4 .c4-ann-b { font-size: 13px; font-weight: 700; }
+#ch4 .c4-ann-t { font-size: 12px; font-weight: 400; }
+
+/* ---- panel A ---- */
+#ch4 .c4-band { fill: var(--band); stroke: var(--context); stroke-width: 1; }
+#ch4 .c4-bandlab { font-size: 12px; font-weight: 600; fill: var(--muted); }
+#ch4 .c4-mean { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 1.5 4.5; stroke-linecap: round; }
+#ch4 .c4-l19 { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 4; }
+#ch4 .c4-l20 { fill: none; stroke: var(--rise); stroke-width: 3.5; stroke-linejoin: round; }
+#ch4 .c4-pt { fill: var(--rise); stroke: var(--panel); stroke-width: 1; }
+#ch4 .c4-end { font-size: 13px; font-weight: 700; }
+#ch4 .c4-end20 { fill: var(--rise); }
+#ch4 .c4-end19 { fill: var(--muted); font-weight: 600; }
+#ch4 .c4-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+#ch4 .c4-lead { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
+#ch4 .c4-guide line { stroke: var(--ink); stroke-width: 1.25; opacity: 0.85; }
+#ch4 .c4-hover { stroke: var(--ink); stroke-width: 1; opacity: 0.35; stroke-dasharray: 3 3; }
+#ch4 .c4-d19 { fill: var(--panel); stroke: var(--muted); stroke-width: 2.2; }
+#ch4 .c4-d20 { fill: var(--rise); stroke: var(--panel); stroke-width: 2; }
+#ch4 .c4-hit { fill: transparent; cursor: pointer; touch-action: pan-y; outline: none; }
+#ch4 .c4-hit:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+#ch4 .c4-xaxis text.is-sel { fill: var(--ink); font-weight: 700; }
+
+/* ---- panel B ---- */
+#ch4 .c4-row, #ch4 .c4-refg { cursor: pointer; outline: none; }
+#ch4 .c4-rowbg { fill: transparent; }
+#ch4 .c4-row.is-sel .c4-rowbg { fill: var(--band); opacity: 0.7; }
+#ch4 .c4-cat { font-size: 13px; font-weight: 600; fill: var(--ink); }
+#ch4 .c4-row.is-sel .c4-cat { font-weight: 800; }
+#ch4 .c4-bar.is-down { fill: var(--fall); }
+#ch4 .c4-bar.is-up { fill: var(--rise); }
+#ch4 .c4-row.is-sel .c4-bar { stroke: var(--ink); stroke-width: 2.5; }
+#ch4 .c4-row:hover .c4-bar { opacity: 0.85; }
+#ch4 .c4-val { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#ch4 .c4-ref { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 3; opacity: 0.85; }
+#ch4 .c4-refg.is-sel .c4-ref { stroke-width: 2.5; opacity: 1; }
+#ch4 .c4-reflab { font-size: 13px; font-weight: 500; fill: var(--ink); font-style: italic; }
+#ch4 .c4-refg.is-sel .c4-reflab { font-weight: 800; font-style: normal; }
+#ch4 .c4-refhit { fill: transparent; }
+#ch4 .c4-refg.is-sel .c4-refhit { fill: var(--band); opacity: 0.7; }
+#ch4 .c4-focus { fill: none; stroke: var(--focus); stroke-width: 3; opacity: 0; pointer-events: none; }
+#ch4 .c4-row:focus-visible .c4-focus, #ch4 .c4-refg:focus-visible .c4-focus { opacity: 1; }
+#ch4 .c4-row:focus-visible .c4-rowbg { fill: var(--band); opacity: 0.4; }
