@@ -41,6 +41,10 @@
 
   window.Charts['ch2'] = {
     init: function (board, data) {
+      /* Error handling: stop early (with a panel message) if the CSV or a column it reads is missing. */
+      if (!Viz.requireColumns(board, 'ch2_age_roaduser', data.ch2_age_roaduser,
+        ['age_group', 'road_user', 'avg_2011_13', 'avg_2019_21', 'pct_change_3yr',
+          'pop_2011_13', 'pop_2019_21', 'low_count'].concat(YEARS))) return;
       /* ---------------------------------------------------- cell model */
       var cells = {}, cellList = [];
       data.ch2_age_roaduser.forEach(function (r) {
@@ -350,7 +354,8 @@
         var st = bus.get(), c = sel(), mode = st.mode, y = B.y, x = B.x;
         var dur = animate ? Viz.dur(400) : 0;
         function T(s) { return dur ? s.transition().duration(dur) : s; }
-        y.domain([0, Math.max(1, d3.max(c.series)) * 1.12]).nice(4);
+        /* Edge case: a series of blanks gives d3.max undefined; `|| 0` avoids a NaN domain. */
+        y.domain([0, Math.max(1, d3.max(c.series) || 0) * 1.12]).nice(4);
         lastYMax = y.domain()[1];
 
         var ticks = y.ticks(4);

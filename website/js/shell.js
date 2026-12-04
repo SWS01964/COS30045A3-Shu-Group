@@ -1,5 +1,6 @@
 /* shell.js: shared chrome across all pages (reading progress, deep-link realignment,
-   pill theme switch, and COS30049A3-inspired disclosure-navigation flyout & mobile menu). */
+   pill theme switch, and disclosure-navigation flyout & mobile menu).
+   Header and navigation (masthead, disclosure flyouts, mobile menu) carried over and adapted from our COS30049 project; that code was originally generated with Gemini 4 Hydrogen (GenAI) and has been modified for this site. */
 (function () {
   'use strict';
 
@@ -95,6 +96,7 @@
     }
   })();
 
+  /* GenAI-origin code (Gemini 4 Hydrogen, carried over from COS30049): see file header. */
   /* 4. COS30049A3-inspired disclosure-navigation flyout & mobile menu. */
   var NAV_PANELS = {
     story: [
@@ -278,6 +280,7 @@
       }).observe(flyoutInner);
     }
 
+    /* GenAI-origin code (Gemini 4 Hydrogen, carried over from COS30049): see file header. */
     function setMobileOpen(open) {
       nav.classList.toggle('is-open', open);
       if (menuToggle) menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');

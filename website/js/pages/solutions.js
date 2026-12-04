@@ -886,6 +886,25 @@
     });
   }
 
+  /* Error handling: run one board's init. If one of the CSVs this board needs failed to load,
+     or the init throws, show a status message in that board's panels (Viz.showDataError)
+     and let the other boards carry on. */
+  function safeInit(id, fn, data, files) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var missing = files.filter(function (f) { return data.__errors.indexOf(f) >= 0; });
+    if (missing.length) {
+      console.warn('[' + id + '] not drawn, missing data: ' + missing.join(', '));
+      Viz.showDataError(el, missing.map(function (f) { return f + '.csv'; }).join(', '));
+      return;
+    }
+    try { fn(el, data); }
+    catch (e) {
+      console.warn('[' + id + '] board could not be drawn', e);
+      Viz.showDataError(el, null, 'This chart could not be drawn. The numbers are also in the text above.');
+    }
+  }
+
   /* ================================================================ BOOT */
   var FILES = ['sol_burden_summary', 'sol_scenarios', 'sol_indicators', 'sol_union', 't2_scenarios_costs_averted', 'T4_projection_out'];
 
@@ -898,9 +917,9 @@
           box.hidden = false;
         }
       }
-      initS1(document.getElementById('s1'), data);
-      initS2(document.getElementById('s2'), data);
-      initS3(document.getElementById('s3'), data);
+      safeInit('s1', initS1, data, ['sol_burden_summary', 'sol_scenarios', 't2_scenarios_costs_averted']);
+      safeInit('s2', initS2, data, ['sol_indicators']);
+      safeInit('s3', initS3, data, ['T4_projection_out']);
       initS4();
       var solScope = document.getElementById('solutions-section') || document;
       Array.prototype.forEach.call(solScope.querySelectorAll('.panel-chart'), Viz.a11y.watch);

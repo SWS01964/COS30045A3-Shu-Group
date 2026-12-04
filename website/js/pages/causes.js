@@ -1017,6 +1017,25 @@
     Viz.onThemeChange(function () { rA.redraw(); rB.redraw(); });
   }
 
+  /* Error handling: run one board's init. If one of the CSVs this board needs failed to load,
+     or the init throws, show a status message in that board's panels (Viz.showDataError)
+     and let the other boards carry on. */
+  function safeInit(id, fn, data, files) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var missing = files.filter(function (f) { return data.__errors.indexOf(f) >= 0; });
+    if (missing.length) {
+      console.warn('[' + id + '] not drawn, missing data: ' + missing.join(', '));
+      Viz.showDataError(el, missing.map(function (f) { return f + '.csv'; }).join(', '));
+      return;
+    }
+    try { fn(el, data); }
+    catch (e) {
+      console.warn('[' + id + '] board could not be drawn', e);
+      Viz.showDataError(el, null, 'This chart could not be drawn. The numbers are also in the text above.');
+    }
+  }
+
   /* ================================================================ BOOT */
   var FILES = [
     'c2_decomposition', 'c2_shift_road_user', 'c3_state_rates',
@@ -1033,10 +1052,10 @@
           box.hidden = false;
         }
       }
-      initC1(document.getElementById('c1'), data);
-      initC2(document.getElementById('c2'), data);
-      initC3(document.getElementById('c3'), data);
-      initC4(document.getElementById('c4'), data);
+      safeInit('c1', initC1, data, ['c2_decomposition', 'c2_shift_road_user']);
+      safeInit('c2', initC2, data, ['c3_state_rates']);
+      safeInit('c3', initC3, data, ['c11_did_cause', 'c11_did_road_user', 'c12_cyclists_counterparty']);
+      safeInit('c4', initC4, data, ['c5x_bound_steps', 'c5x_bound_perperson', 'c5x_asr', 'c5x_bound_remoteness']);
       var causesScope = document.getElementById('causes-section') || document;
       Array.prototype.forEach.call(causesScope.querySelectorAll('.panel-chart'), Viz.a11y.watch);
       document.documentElement.setAttribute('data-ready', 'true');

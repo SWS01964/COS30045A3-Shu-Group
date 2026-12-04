@@ -83,6 +83,52 @@
     ).then(function () { return data; });
   };
 
+  /* Error handling: one shared way to tell the reader a chart could not be drawn.
+     target = a board (section), a panel, or a .panel-chart; the message goes into every
+     .panel-chart inside it (or into the target itself if it is one), replacing whatever
+     was half-drawn. file (optional) names the CSV so the cause is easy to find.
+     Accessibility: the message is a <p role="status"> so screen readers announce it, and
+     the host's role="img" + aria-label are dropped because they would hide the message
+     (the image description would no longer be true). Text uses --muted, no new colours. */
+  Viz.showDataError = function (target, file, message) {
+    if (!target) return;
+    var hosts = target.classList && target.classList.contains('panel-chart')
+      ? [target] : Array.prototype.slice.call(target.querySelectorAll('.panel-chart'));
+    /* Edge case: a board with no .panel-chart host (e.g. the solutions matrix) gets the
+       message appended to the board itself, so the reader is still told. */
+    if (!hosts.length) hosts = [target];
+    var text = message || ('This chart could not load its data' + (file ? ' (' + file + ')' : '') +
+      '. The numbers are also in the text above.');
+    hosts.forEach(function (h) {
+      if (h.classList.contains('panel-chart')) {
+        h.removeAttribute('role');
+        h.removeAttribute('aria-label');
+        h.textContent = '';
+      }
+      var p = document.createElement('p');
+      p.className = 'data-error';
+      p.setAttribute('role', 'status');
+      p.textContent = text;
+      h.appendChild(p);
+    });
+    if (target.setAttribute) target.setAttribute('data-chart-error', 'true');
+  };
+
+  /* Error handling: check that a CSV loaded (rows exist) and has every column a chart reads.
+     Returns true when safe to draw. Otherwise logs which file/column is missing, shows the
+     panel message and returns false so the caller can stop before building broken axes.
+     Edge case: only column presence is checked here; blank or non-numeric cells are already
+     null after Viz.coerce and each chart skips them where a number is needed. */
+  Viz.requireColumns = function (board, file, rows, cols) {
+    var first = rows && rows.length ? rows[0] : null;
+    var missing = first ? cols.filter(function (c) { return !(c in first); }) : cols;
+    if (first && !missing.length) return true;
+    console.warn('[' + (board && board.id || 'chart') + '] ' + file + '.csv ' +
+      (first ? 'is missing column(s): ' + missing.join(', ') : 'has no rows (not loaded or empty)'));
+    Viz.showDataError(board, file + '.csv');
+    return false;
+  };
+
   Viz.MAIN_ROAD_USERS = ['Car driver', 'Car passenger', 'Motorcyclist', 'Pedal cyclist', 'Pedestrian'];
   Viz.AGE_BANDS = ['0-7', '8-16', '17-25', '26-39', '40-64', '65-74', '75+'];
   Viz.MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',

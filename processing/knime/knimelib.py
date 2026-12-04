@@ -372,9 +372,9 @@ class Workflow:
         s, sp = src if isinstance(src, tuple) else (src, 0 if s_is_meta(self, src) else 1)
         self.conns.append((s, sp, -1, k))
 
-    def note(self, title, body, box, colour="blue"):
-        """Coloured section annotation around grid cells box=(c0, r0, c1, r1)."""
-        self.notes.append((title, body, box, colour))
+    def note(self, title, body, box, colour="blue", top=0):
+        """Coloured section annotation around grid cells box=(c0, r0, c1, r1); top = extra px of room above the first row."""
+        self.notes.append((title, body, box, colour, top))
 
     # --- serialisation
     def _xy(self, at):
@@ -382,10 +382,10 @@ class Workflow:
 
     def _annotations(self):
         out = []
-        for i, (title, body, (c0, r0, c1, r1), colour) in enumerate(self.notes):
+        for i, (title, body, (c0, r0, c1, r1), colour, top) in enumerate(self.notes):
             bg, bd = PALETTE[colour]
             x0, y0 = self._xy((c0, r0)); x1, y1 = self._xy((c1, r1))
-            x0, y0, x1, y1 = x0 - 55, y0 - 75, x1 + 85, y1 + 85
+            x0, y0, x1, y1 = x0 - 55, y0 - 75 - top, x1 + 85, y1 + 85
             html = f"<p><strong>{title}</strong></p>" + (f"<p>{body}</p>" if body else "")
             out.append(render(f"annotation_{i}", {
                 "text": S(html), "contentType": S("text/html"), "bgcolor": I(bg),

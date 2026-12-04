@@ -90,6 +90,9 @@
 
   window.Charts['ch3'] = {
     init: function (board, data) {
+      /* Error handling: stop early (with a panel message) if the CSV or a column it reads is missing. */
+      if (!Viz.requireColumns(board, 'severity', data.severity,
+        ['road_user', 'category', 'view', 'cases_1119', 'died_1119', 'died_per_1000', 'ci_low', 'ci_high'])) return;
       var sev = Viz.where(data.severity, { view: 'age' });
       var panelA = board.querySelector('#ch3-a'), panelB = board.querySelector('#ch3-b');
       var allRow = Viz.find(sev, { road_user: ALL, category: 'All ages' });

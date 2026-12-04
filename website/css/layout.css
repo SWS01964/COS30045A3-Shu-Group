@@ -1,4 +1,5 @@
 /* layout.css (shared): page frame, masthead, sticky nav, hero,
+   Masthead and sticky nav carried over and adapted from our COS30049 project; originally generated with Gemini 4 Hydrogen (GenAI).
    boards (full-bleed bands, header, Explore bar, grid, panels), closing, methods, downloads, footer.
    Text column 680px for hero/closing/methods; boards use --board-w (1200px). */
 
@@ -414,4 +415,14 @@
   max-width: var(--col);
   font-family: var(--font-sans);
   font-size: var(--fs-ui);
+}
+
+/* Error handling: message shown inside a chart panel when its data is missing (Viz.showDataError). */
+.panel-chart .data-error {
+  margin: 0;
+  padding: 16px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
 }

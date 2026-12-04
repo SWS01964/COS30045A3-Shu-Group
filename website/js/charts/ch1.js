@@ -26,6 +26,9 @@
 
   window.Charts['ch1'] = {
     init: function (board, data) {
+      /* Error handling: stop early (with a panel message) if the CSV or a column it reads is missing. */
+      if (!Viz.requireColumns(board, 'ch1_trend', data.ch1_trend,
+        ['year', 'hosp', 'road_deaths', 'hosp_per_100k', 'deaths_per_100k', 'hosp_per_death'])) return;
       var all = (data.ch1_trend || []).slice().sort(function (a, b) { return a.year - b.year; });
       var base = all[0], last = all[all.length - 1];
       var panelA = board.querySelector('#ch1-a'), panelB = board.querySelector('#ch1-b');

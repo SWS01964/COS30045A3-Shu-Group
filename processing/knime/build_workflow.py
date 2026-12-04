@@ -71,7 +71,7 @@ def build(out=OUT, only=None, knwf=False):
     W = Workflow()
     base = cleanup(W)
     supp = W.metanode(supplementary(), (4, 2))
-    W.note("2  Supplementary data", "ABS population and ARDD road deaths, per year", (4, 2, 4, 2), "yellow")
+    W.note("2  Supplementary data", "ABS population and ARDD road deaths, per year", (2, 2, 4, 2), "yellow", top=45)
     shared = {0: base, 1: (supp, 0), 2: (supp, 1)}
     chapters = []
     for i, name in enumerate(SECTIONS):
@@ -87,7 +87,7 @@ def build(out=OUT, only=None, knwf=False):
         chapters.append(i)
         W.metanode(mod.build(), (7, len(chapters) - 1), [shared[k] for k in mod.IN])
     if chapters:
-        W.note("3  Chapter sections", "One metanode per chapter; each writes its CSV(s) to data/", (7, 0, 7, len(chapters) - 1), "green")
+        W.note("3  Chapter sections", "One metanode per chapter; each writes its CSV(s) to data/", (5, 0, 7, len(chapters) - 1), "green", top=45)
     W.save(out)
     write_metadata(out, "Beyond the Road Toll: BITRE hospitalised road-crash injuries 2011-2021. Clean-up, supplementary data, one metanode per chapter.")
     (out / "data").mkdir(exist_ok=True)

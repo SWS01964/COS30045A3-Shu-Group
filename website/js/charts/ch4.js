@@ -32,6 +32,9 @@
 
   window.Charts['ch4'] = {
     init: function (board, data) {
+      /* Error handling: stop early (with a panel message) if the CSV or a column it reads is missing. */
+      if (!Viz.requireColumns(board, 'ch4_monthly', data.ch4_monthly,
+        ['month', 'month_num', 'road_user', 'base_min', 'base_max', 'pct_2020_vs_2019', '2019', '2020'])) return;
       var rowsBy = {};
       USERS.forEach(function (u) {
         rowsBy[u] = data.ch4_monthly
@@ -43,7 +46,8 @@
       /* fixed x-domain for B across all 12 months and all six road users */
       var pcts = [];
       USERS.forEach(function (u) { rowsBy[u].forEach(function (r) { pcts.push(r.pct_2020_vs_2019); }); });
-      var pctDom = [Math.min(0, d3.min(pcts)), Math.max(0, d3.max(pcts))];
+      /* Edge case: d3.min/max return undefined when every value is blank; `|| 0` keeps the domain finite. */
+      var pctDom = [Math.min(0, d3.min(pcts) || 0), Math.max(0, d3.max(pcts) || 0)];
       /* B's row order is fixed (by the April change) so bars stay comparable as the month changes */
       var order = MAIN.slice().sort(function (a, b) {
         return rowFor(a, 'April').pct_2020_vs_2019 - rowFor(b, 'April').pct_2020_vs_2019;

@@ -1,6 +1,7 @@
 /* nav.css: Apple-inspired translucent sticky header, disclosure-navigation flyouts,
    blurred scrim, and sliding pill theme switch — adapted from COS30049A3 shell.css
-   to Beyond the Road Toll's light/dark broadsheet tokens. */
+   to Beyond the Road Toll's light/dark broadsheet tokens.
+   Header and navigation (masthead, disclosure flyouts, mobile menu) carried over and adapted from our COS30049 project; that code was originally generated with Gemini 4 Hydrogen (GenAI) and has been modified for this site. */
 
 :root {
   --header-h: 0px;

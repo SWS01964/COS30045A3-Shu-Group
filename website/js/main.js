@@ -14,7 +14,9 @@
       var mod = charts[el.id];
       if (!mod || typeof mod.init !== 'function') { console.warn('[main] no module registered for #' + el.id); return; }
       try { mod.init(el, data); ok++; }
-      catch (e) { console.error('[main] #' + el.id + ' failed to init', e); el.setAttribute('data-chart-error', 'true'); }
+      /* Error handling: if a module throws, show a short status message in its panels
+         instead of leaving a half-drawn chart; the other boards carry on. */
+      catch (e) { console.error('[main] #' + el.id + ' failed to init', e); Viz.showDataError(el, null, 'This chart could not be drawn. The numbers are also in the text above.'); }
     });
     return ok;
   }

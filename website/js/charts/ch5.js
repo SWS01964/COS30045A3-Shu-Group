@@ -71,6 +71,11 @@
 
   window.Charts['ch5'] = {
     init: function (board, data) {
+      /* Error handling: stop early (with a panel message) if either CSV or a column it reads is missing. */
+      if (!Viz.requireColumns(board, 'ch5_first_nations_trend', data.ch5_first_nations_trend,
+        ['year', 'status', 'hosp', 'hosp_per_100k'])) return;
+      if (!Viz.requireColumns(board, 'ch5_first_nations_profile', data.ch5_first_nations_profile,
+        ['status', 'category', 'hosp', 'view'])) return;
       var panelA = board.querySelector('#ch5-a'), panelB = board.querySelector('#ch5-b');
       if (!panelA || !panelB) return;
       var hostA = panelA.querySelector('.panel-chart'), hostB = panelB.querySelector('.panel-chart');
