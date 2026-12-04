@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Redirecting — Beyond the Road Toll</title>
+<meta http-equiv="refresh" content="0; url=solutions.html">
+<script>
+(function () {
+  var h = location.hash || '';
+  var causesHashes = ['#causes-section', '#c1', '#c2', '#c3', '#c4'];
+  var target = causesHashes.indexOf(h) >= 0 ? 'causes.html' + h : 'solutions.html' + h;
+  location.replace(target);
+})();
+</script>
+</head>
+<body>
+<p>This page has been split for clarity: <a href="solutions.html">What Works (Solutions)</a> &middot; <a href="causes.html">Behind the Data (4 Checks)</a>.</p>
+</body>
+</html>
