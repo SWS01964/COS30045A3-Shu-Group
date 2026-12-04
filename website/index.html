@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Road Toll — Australian Road Trauma Investigation (2011–2021)</title>
+<meta name="description" content="A data investigation of hospitalised injuries from road crashes in Australia, 2011 to 2021: who is being hurt, why deaths tell half the story, and what the evidence says works.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23121212'/%3E%3Crect x='2' y='2' width='12' height='2.2' fill='%23B8291E'/%3E%3Cpath d='M3 12h10M3 8.5h7' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/ch1.css">
+<link rel="stylesheet" href="css/ch2.css">
+<link rel="stylesheet" href="css/ch3.css">
+<link rel="stylesheet" href="css/ch4.css">
+<link rel="stylesheet" href="css/ch5.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/nav.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the investigation</a>
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+<header class="app-header">
+  <div class="header-main">
+    <div class="nav-container header-inner">
+      <a class="brand" href="index.html">Beyond the Road Toll</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li class="nav-item" data-nav-item="story">
+            <div class="nav-row">
+              <a href="index.html" aria-current="page">Investigation</a>
+              <button type="button" id="nav-toggle-story" class="nav-sub-toggle" aria-label="More in Investigation" aria-expanded="false" aria-controls="nav-panel-story">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="nav-item" data-nav-item="solutions">
+            <div class="nav-row">
+              <a href="solutions.html">Solutions</a>
+              <button type="button" id="nav-toggle-solutions" class="nav-sub-toggle" aria-label="More in Solutions" aria-expanded="false" aria-controls="nav-panel-solutions">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="nav-item" data-nav-item="causes">
+            <div class="nav-row">
+              <a href="causes.html">Behind the Data</a>
+              <button type="button" id="nav-toggle-causes" class="nav-sub-toggle" aria-label="More in Behind the Data" aria-expanded="false" aria-controls="nav-panel-causes">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="header-bar">
+    <div class="nav-container header-bar-inner">
+      <nav class="section-tracker" aria-label="Chapters in this story">
+        <a href="#ch1" data-track="ch1"><span class="tr-num">01</span> Paradox</a>
+        <a href="#ch2" data-track="ch2"><span class="tr-num">02</span> Over-65s</a>
+        <a href="#ch3" data-track="ch3"><span class="tr-num">03</span> Severity</a>
+        <a href="#ch4" data-track="ch4"><span class="tr-num">04</span> Lockdown</a>
+        <a href="#ch5" data-track="ch5"><span class="tr-num">05</span> Equity</a>
+        <a href="#takeaways" data-track="takeaways"><span class="tr-num">&rarr;</span> Verdict</a>
+      </nav>
+      <button type="button" role="switch" aria-checked="false" class="theme-switch" id="theme-toggle">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span>Dark theme</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="load-error" class="load-error" role="alert" hidden></div>
+
+<main id="main">
+  <div class="shell">
+
+    <!-- ======================== FRONT-PAGE LEAD ======================== -->
+    <header class="hero" id="top">
+      <div class="hero-split">
+        <div class="hero-lead">
+          <p class="hero-kicker">Road Safety &middot; Data Investigation &middot; Australia</p>
+          <h1>Beyond the Road Toll</h1>
+          <p class="standfirst">Between 2011 and 2021 Australia celebrated a falling road fatality toll, yet nearly 40,000 people were still wheeled into hospital wards after crashes each year. Eleven years of hospital records reveal why injuries refused to fall &mdash; and who is carrying the hidden burden.</p>
+          <div class="byline-bar">
+            <span>By <strong>Team Shu</strong> &middot; Data Visualisation Desk</span>
+            <span class="byline-meta">2026 &middot; BITRE &amp; ABS (2011&ndash;2021)</span>
+          </div>
+        </div>
+        <figure class="hero-illustration">
+          <img src="img/photos/hero-street.jpg" alt="Photograph of Swanston Street in Melbourne showing pedestrians, a cyclist, and a tram sharing the streetscape." width="1280" height="853" loading="eager">
+          <figcaption>Everyday Australian streets carry the hidden burden behind the headline road toll.</figcaption>
+        </figure>
+      </div>
+
+      <div class="stat-rail-wrap" aria-label="Headline figures">
+        <div class="stat-rail stat-rail--three">
+          <div class="stat-cell">
+            <span class="stat-value" data-fill="deaths_2021">1,130</span>
+            <span class="stat-label">Road deaths in 2021, down <span data-fill="deaths_chg">11.5%</span> from 2011</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value is-rise" data-fill="hosp_2021">39,505</span>
+            <span class="stat-label">Australians admitted to hospital after road crashes in 2021 (+<span data-fill="hosp_chg">16%</span>) &mdash; <span data-fill="per_day_2021">108</span> people a day</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value is-rise"><span data-fill="per_death_2021">35</span>&times;</span>
+            <span class="stat-label">Hospital admissions for every road death in 2021, up from <span data-fill="c1_per_death_2011">27</span> in 2011</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="story-roadmap-wrap" aria-label="The 5-part investigation arc">
+        <p class="roadmap-label">Follow the 5-part investigation</p>
+        <div class="story-roadmap">
+          <a href="#ch1"><span>01</span><strong>The Paradox</strong><small>Are our roads really getting safer?</small></a>
+          <a href="#ch2"><span>02</span><strong>Changing Wards</strong><small>Who is supplying the rise in injuries?</small></a>
+          <a href="#ch3"><span>03</span><strong>Hidden Lethality</strong><small>Which crashes hit the body hardest?</small></a>
+          <a href="#ch4"><span>04</span><strong>The 2020 Test</strong><small>What happened when traffic vanished?</small></a>
+          <a href="#ch5"><span>05</span><strong>Left Behind</strong><small>Are the roads equally safe for everyone?</small></a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ======================== 5-ACT LINEAR STORY ======================== -->
+    <div class="chapters">
+
+    <!-- ======================== CHAPTER 1 ======================== -->
+    <section class="board" id="ch1" aria-labelledby="ch1-h">
+      <div class="board-inner">
+        <header class="board-head board-spread">
+          <div class="board-head-copy">
+            <p class="board-kicker"><span class="part-num">Part 01</span> &middot; The National Paradox</p>
+            <h2 id="ch1-h">Between 2011 and 2021 the road toll fell. The injury toll did not.</h2>
+            <p class="board-topic">Every year, national road-safety headlines focus on a single headline number: fatalities. Between 2011 and 2021, road deaths fell <span data-fill="deaths_chg">11.5%</span> (before rising again to 1,314 in 2025). Hospital wards told a very different story: crash admissions climbed <span data-fill="hosp_chg">16%</span> to <span data-fill="hosp_2021">39,505</span> &mdash; <span data-fill="per_day_2021">108</span> Australians a day, or <span data-fill="per_death_2021">35</span> hospital admissions for every death on the road, up from <span data-fill="c1_per_death_2011">27</span> in 2011.</p>
+            <p class="board-topic">Switch Chart A to <em>Per 100,000</em> to see what sits behind the raw climb: adjusted for population, the national injury rate sat stubbornly flat, edging from <span data-fill="rate_2011">152.3</span> to <span data-fill="rate_2021">153.8</span> per 100,000 residents. Step through the years in Chart B to track how far non-fatal trauma has pulled away from the fatality count.</p>
+          </div>
+          <figure class="board-illustration">
+            <img src="img/photos/ch1-hospital.jpg" alt="Photograph of a physiotherapist treating a patient's leg during rehabilitation." width="1280" height="854" loading="lazy">
+            <figcaption>Non-fatal trauma fills hospital wards long after fatal crash headlines fade.</figcaption>
+          </figure>
+        </header>
+
+        <div class="board-explore" role="group" aria-label="Explore chapter 1">
+          <span class="explore-label">Explore</span>
+          <div class="explore-controls"></div>
+          <output class="board-chip" aria-live="off"></output>
+        </div>
+
+        <div class="board-grid">
+          <figure class="panel is-primary" id="ch1-a">
+            <span class="panel-tag" aria-hidden="true">A</span>
+            <h3 class="panel-title">Deaths down <span data-fill="deaths_chg">11.5%</span>, admissions up <span data-fill="hosp_chg">16%</span> (2011&ndash;2021)</h3>
+            <p class="panel-sub">Indexed lines, 2011 = 100 &middot; hospitalisations, road deaths and population &middot; 2011&ndash;2021</p>
+            <div class="panel-chart" role="img" aria-label="Line chart, indexed to 2011 = 100: road deaths fall while hospital admissions rise, 2011 to 2021."></div>
+          </figure>
+          <figure class="panel is-supporting" id="ch1-b">
+            <span class="panel-tag" aria-hidden="true">B</span>
+            <h3 class="panel-title">For every road death in 2021, <span data-fill="per_death_2021">35</span> people were admitted to hospital</h3>
+            <p class="panel-sub">One square is one person &middot; use arrows to step through 2011&ndash;2021</p>
+            <div class="panel-chart" role="img" aria-label="Unit chart for 2021: one road death and the people admitted to hospital for each death."></div>
+          </figure>
+        </div>
+
+        <footer class="board-foot">
+          <p class="board-source">Source: BITRE Hospitalised Injury Data (Table 1); Australian Road Deaths Database (ARDD); ABS Estimated Resident Population (30 June). Grey bands mark state counting breaks (Vic 2012, NSW 2017).</p>
+        </footer>
+
+        <div class="story-turn">
+          <p>Why did injuries refuse to follow fatalities down? Two intuitive explanations fall apart under the numbers: avoided road deaths add less than 1% of nearly 40,000 admissions a year, so safer cabins turning deaths into admissions cannot explain a flat injury line, and Australia&rsquo;s ageing demographic actually nudged expected counts slightly downward. Instead, population growth (+15%) accounts for 93% of the raw count increase, showing that policies that cut deaths &mdash; seatbelts, stronger cabins and trauma care &mdash; left the vast non-fatal bulk untouched.</p>
+          <p>That flat national average also hides diverging state trends. When Victoria (in 2012) and New South Wales (in 2017) stopped counting emergency-only stays as hospital admissions, their numbers dropped artificially &mdash; masking a 21% per-person rise across the rest of Australia, even though differences in how Queensland, Tasmania and the Northern Territory record short stays remain unresolved.</p>
+          <p class="story-turn-next"><strong>Next in the investigation</strong> A flat national rate makes it look like nothing changed on Australian roads. Peel back that average by age and how people travel, and a sharp shift emerges underneath: cyclists and motorcyclists supplied three-quarters of the net rise.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 2 ======================== -->
+    <section class="board" id="ch2" aria-labelledby="ch2-h">
+      <div class="board-inner">
+        <header class="board-head board-spread">
+          <div class="board-head-copy">
+            <p class="board-kicker"><span class="part-num">Part 02</span> &middot; Who Is Getting Hurt</p>
+            <h2 id="ch2-h">Cycling injuries have more than doubled among over-65s.</h2>
+            <p class="board-topic">Break that flat national average apart by age and transport mode, and one group surges past every other. While pedestrian and car-passenger admissions drifted down across the decade, riders filled the wards &mdash; led by older Australians. Between 2011&ndash;13 and 2019&ndash;21, yearly hospital admissions of cyclists aged 65&ndash;74 jumped <span data-fill="cyc_65_74">138%</span>, and aged 75+ jumped <span data-fill="cyc_75">142%</span>.</p>
+            <p class="board-topic">An ageing population explains only part of that jump. Switch Chart A to <em>Per person</em> and cycling admission rates still climbed <span data-fill="cyc_65_74_pp">78%</span> at ages 65&ndash;74 and <span data-fill="cyc_75_pp">92%</span> at 75+, ahead of older motorcyclists (<span data-fill="c2_moto65_pp">64%</span> and <span data-fill="c2_moto75_pp">62%</span>), while cyclists aged 40&ndash;64 also rose strongly. Click any cell in the heatmap to trace its eleven-year trajectory in Chart B.</p>
+          </div>
+          <figure class="board-illustration">
+            <img src="img/photos/ch2-cyclist.jpg" alt="Photograph of Melbourne's Capital City Trail shared path lined with trees." width="1280" height="853" loading="lazy">
+            <figcaption>Uneven edges, gravel and bollards trigger nearly half of older-rider hospitalisations.</figcaption>
+          </figure>
+        </header>
+
+        <div class="board-explore" role="group" aria-label="Explore chapter 2">
+          <span class="explore-label">Explore</span>
+          <div class="explore-controls"></div>
+          <output class="board-chip" aria-live="off"></output>
+        </div>
+
+        <div class="board-grid">
+          <figure class="panel is-primary" id="ch2-a">
+            <span class="panel-tag" aria-hidden="true">A</span>
+            <h3 class="panel-title">Cyclists over 65 show the biggest rise, even per person</h3>
+            <p class="panel-sub">Change in yearly admissions, road user by age band &middot; click any cell to trace its 11-year trend in Chart B</p>
+            <div class="panel-chart" role="img" aria-label="Heatmap of the change in yearly admissions by road user and age band; cyclists aged 65 and over show the largest rises."></div>
+          </figure>
+          <figure class="panel is-supporting" id="ch2-b">
+            <span class="panel-tag" aria-hidden="true">B</span>
+            <h3 class="panel-title">Cyclists aged 65&ndash;74: <span data-fill="c2_cyc65_2011">240</span> admitted in 2011, <span data-fill="c2_cyc65_2021">749</span> in 2021</h3>
+            <p class="panel-sub">Yearly admissions for the selected road user and age band &middot; 2011&ndash;2021</p>
+            <div class="panel-chart" role="img" aria-label="Line chart of yearly admissions of cyclists aged 65 to 74, 2011 to 2021, with the two three-year averages marked."></div>
+          </figure>
+        </div>
+
+        <footer class="board-foot">
+          <p class="board-source">Source: BITRE Hospitalised Injury Data; ABS Estimated Resident Population by age band. Hatched cells average fewer than 30 admissions per year.</p>
+        </footer>
+
+        <div class="story-turn">
+          <p>More older Australians appear to be riding year-round, and older bones fracture far more easily when a rider comes off &mdash; turning spills that leave younger riders bruised into multi-day ward admissions. Because no national survey tracks kilometres ridden and 2011&ndash;21 hospital codes cannot separate e-bikes from standard bicycles, the records cannot say whether individual trips grew riskier or simply more common.</p>
+          <p>Yet the crash circumstances point away from traffic alone: <strong>44% of older-cyclist admissions involve no car at all &mdash; they are solo falls</strong> on kerbs, gravel, bollards and shared paths, with motor vehicles involved in only about one in five.</p>
+          <p class="story-turn-next"><strong>Next in the investigation</strong> Looking at admission counts alone, you might conclude road trauma is now mainly a cycling story &mdash; and that walkers, whose admissions fell, are relatively safe. That is a trap in how hospitals count: a broken collarbone and a life-threatening head injury each register as &ldquo;one admission&rdquo;. Follow what happens after patients cross the hospital threshold, and the ranking turns upside down.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 3 ======================== -->
+    <section class="board" id="ch3" aria-labelledby="ch3-h">
+      <div class="board-inner">
+        <header class="board-head board-spread">
+          <div class="board-head-copy">
+            <p class="board-kicker"><span class="part-num">Part 03</span> &middot; Volume vs Severity</p>
+            <h2 id="ch3-h">Pedestrians are 1 in 14 of the injured, but 1 in 4 of those who die in hospital</h2>
+            <p class="board-topic">Once a crash patient crosses the hospital threshold, raw admission counts lose their meaning. Between 2011 and 2019, pedestrians represented only 1 in <span data-fill="ped_one_in_adm">14</span> road-crash admissions (<span data-fill="ped_adm_share_1119">7.3%</span>), yet accounted for <strong>1 in <span data-fill="ped_one_in_died">4</span> (<span data-fill="ped_died_share_1119">26.4%</span>) of everyone who died in hospital</strong> &mdash; <span data-fill="ped_died_n">538</span> of <span data-fill="all_died_n">2,041</span> deaths.</p>
+            <p class="board-topic">Step Chart A over to <em>Bed days</em> to see the same imbalance among survivors: in 2016&ndash;21, pedestrians took up <span data-fill="ped_beds_share_1621">13.1%</span> of all hospital bed days despite making up just <span data-fill="ped_adm_share_1621">6.5%</span> of admissions. Use Chart B to inspect how death rates and length of stay steepen sharply with age.</p>
+          </div>
+          <figure class="board-illustration">
+            <img src="img/photos/ch3-pedestrian.jpg" alt="Photograph of a pedestrian zebra crossing with safety barrier in Queensland." width="1280" height="871" loading="lazy">
+            <figcaption>Unprotected against impact speed: fatality risk jumps from 5% at 30 km/h to 29% at 50 km/h.</figcaption>
+          </figure>
+        </header>
+
+        <div class="board-explore" role="group" aria-label="Explore chapter 3">
+          <span class="explore-label">Explore</span>
+          <div class="explore-controls"></div>
+          <output class="board-chip" aria-live="off"></output>
+        </div>
+
+        <div class="board-grid">
+          <figure class="panel is-primary" id="ch3-a">
+            <span class="panel-tag" aria-hidden="true">A</span>
+            <h3 class="panel-title">Pedestrians: <span data-fill="c3_ped_adm_pct0">7%</span> of admissions, <span data-fill="c3_ped_died_pct0">26%</span> of deaths in hospital</h3>
+            <p class="panel-sub">Share of admissions and share of deaths in hospital &middot; five main road users &middot; 2011&ndash;19</p>
+            <div class="panel-chart" role="img" aria-label="Paired bars for the five main road users: each one's share of admissions against its share of deaths in hospital; pedestrians stand out."></div>
+          </figure>
+          <figure class="panel is-supporting" id="ch3-b">
+            <span class="panel-tag" aria-hidden="true">B</span>
+            <h3 class="panel-title">Pedestrians aged 75+: <span data-fill="ped75_died_per1000">61</span> deaths per 1,000 admitted, against <span data-fill="all75_died_per1000">28</span> for all road users</h3>
+            <p class="panel-sub">Deaths in hospital per 1,000 admitted, by age band &middot; selected road user vs all road users &middot; 2011&ndash;19</p>
+            <div class="panel-chart" role="img" aria-label="Dot plot by age band of deaths in hospital per 1,000 people admitted, pedestrians against all road users; the gap is widest for the oldest ages."></div>
+          </figure>
+        </div>
+
+        <footer class="board-foot">
+          <p class="board-source">Source: BITRE Hospitalised Injury Data. Deaths cover 2011&ndash;19 (2020&ndash;21 incomplete); bed days and stays cover 2016&ndash;21. Whiskers show 95% Wilson intervals.</p>
+        </footer>
+
+        <div class="story-turn">
+          <p>Physics and fragility drive that severity gap. Unlike drivers belted inside steel cabins, someone on foot absorbs the full energy of impact: fatality risk climbs from roughly 5% at 30 km/h to 13% at 40 km/h and 29% at 50 km/h, jumping to <span data-fill="hv_ped">53</span> hospital deaths per 1,000 pedestrians struck by a heavy vehicle or bus. Age multiplies the danger: for pedestrians aged 75+, <span data-fill="ped75_died_per1000">61</span> in every 1,000 admitted &mdash; about 1 in <span data-fill="ped75_one_in">16</span> &mdash; do not make it home (versus <span data-fill="all75_died_per1000">28</span> for all road users that age), and survivors spend <span data-fill="ped75_stay">19</span> days in a ward versus <span data-fill="all75_stay">11</span> overall.</p>
+          <p>These figures trace people who survived long enough to reach a hospital bed; most fatal crashes kill at the scene before admission, where pedestrians represent about 1 in 7 of all road deaths. And while taller, blunter vehicle fronts are linked to higher pedestrian risk overseas, Australia&rsquo;s 2011&ndash;19 hospital death rates show no detectable upward trend from vehicle design.</p>
+          <p class="story-turn-next"><strong>Next in the investigation</strong> If motor traffic and impact speed make streets so unforgiving for unprotected bodies, what happens when you suddenly pull nearly a third of the traffic off Australian roads? In April 2020, COVID-19 lockdowns ran that exact experiment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 4 ======================== -->
+    <section class="board" id="ch4" aria-labelledby="ch4-h">
+      <div class="board-inner">
+        <header class="board-head board-spread">
+          <div class="board-head-copy">
+            <p class="board-kicker"><span class="part-num">Part 04</span> &middot; The 2020 Natural Experiment</p>
+            <h2 id="ch4-h">In the month Australia locked down, crash admissions fell by a third. Cyclist admissions rose.</h2>
+            <p class="board-topic">When national lockdowns emptied commuter streets in late March 2020, hospital wards saw an immediate shock. In April 2020, crash admissions plunged <span data-fill="apr_fewer_pct">32%</span> below April 2019 to <span data-fill="apr_2020">2,357</span> &mdash; the lowest monthly count in the eleven-year record. Walkers and passengers dropped steepest, with pedestrians down <span data-fill="apr_ped">60%</span> and car passengers down <span data-fill="apr_carpass">53%</span>.</p>
+            <p class="board-topic">Yet Chart B reveals a striking outlier: cyclist admissions rose <span data-fill="apr_cyclist">16%</span> in April while every other road user fell. Switch Chart A to <em>Cyclist</em> to watch that surge hold for months &mdash; beating every 2015&ndash;19 monthly peak for <span data-fill="cyc_months_above">9</span> months out of <span data-fill="cyc_months_total">9</span> from April right through December.</p>
+          </div>
+          <figure class="board-illustration">
+            <img src="img/photos/ch4-lockdown.jpg" alt="Photograph of an empty St Georges Road in Thornbury, Melbourne during the 2020 COVID-19 lockdown." width="1280" height="960" loading="lazy">
+            <figcaption>Quiet streets cut pedestrian and driver crashes, while local bike paths filled up.</figcaption>
+          </figure>
+        </header>
+
+        <div class="board-explore" role="group" aria-label="Explore chapter 4">
+          <span class="explore-label">Explore</span>
+          <div class="explore-controls"></div>
+          <output class="board-chip" aria-live="off"></output>
+        </div>
+
+        <div class="board-grid">
+          <figure class="panel is-primary" id="ch4-a">
+            <span class="panel-tag" aria-hidden="true">A</span>
+            <h3 class="panel-title">April 2020: a third fewer crash admissions</h3>
+            <p class="panel-sub">Monthly admissions, all road users &middot; 2020 and 2019 against the 2015&ndash;19 range</p>
+            <div class="panel-chart" role="img" aria-label="Monthly line chart, January to December: 2020 against 2019 and the 2015 to 2019 range; admissions drop sharply in April 2020."></div>
+          </figure>
+          <figure class="panel is-supporting" id="ch4-b">
+            <span class="panel-tag" aria-hidden="true">B</span>
+            <h3 class="panel-title">In April 2020 every road user fell except cyclists (+<span data-fill="apr_cyclist">16%</span>)</h3>
+            <p class="panel-sub">Change in admissions, April 2020 vs April 2019 &middot; by road user</p>
+            <div class="panel-chart" role="img" aria-label="Diverging bars of the change in admissions between April 2019 and April 2020 for each main road user; only cyclists rose."></div>
+          </figure>
+        </div>
+
+        <footer class="board-foot">
+          <p class="board-source">Source: BITRE Hospitalised Injury Data. Shaded band shows the 2015&ndash;19 monthly min&ndash;max range. Cyclist 2020 total: <span data-fill="cyc_year_2020">8,332</span> vs <span data-fill="cyc_trend_2020">7,584</span> compound trend (+<span data-fill="cyc_trend_rate">3.9%</span>/yr prior).</p>
+        </footer>
+
+        <div class="story-turn">
+          <p>Look past the headline drop and two deeper twists emerge. First, hospitals across Australia went quieter for nearly everything in April 2020: medical admissions and non-crash trauma fell almost as sharply, matching 70&ndash;92% of the aggregate crash dip, though walkers and car passengers still dropped well beyond that hospital-wide baseline as streets emptied.</p>
+          <p>Second, cycling admissions did not climb into 2021 because remaining cars hit more riders &mdash; car collisions rose just 5.9% from April to December. Instead, <strong>about 70% of the April&ndash;December cycling surge came from solo falls with no collision</strong>, as children aged 8&ndash;16 (<span data-fill="kids_inc_pct">30%</span> of the 2020 increase), women and older riders poured onto local paths and streets. Quiet roads protected walkers from cars, not riders falling on unforgiving surfaces.</p>
+          <p class="story-turn-next"><strong>Next in the investigation</strong> Pandemic bike booms and suburban footpaths tell the story of Australia&rsquo;s cities. Step back to ask whether our roads are equally safe for everyone across the country, and the decade&rsquo;s starkest divide comes into view.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 5 ======================== -->
+    <section class="board" id="ch5" aria-labelledby="ch5-h">
+      <div class="board-inner">
+        <header class="board-head board-spread">
+          <div class="board-head-copy">
+            <p class="board-kicker"><span class="part-num">Part 05</span> &middot; Who Is Left Behind</p>
+            <h2 id="ch5-h">First Nations crash hospitalisations rose from level in 2011 to 1.5&times; the rate by 2021.</h2>
+            <p class="board-topic">Step back from city bike paths to compare road trauma across Australia, and the widest gap in the eleven-year record opens up. In 2011, First Nations Australians were hospitalised after road crashes at roughly the same recorded per-person rate as non-Indigenous Australians (<span data-fill="fn_rate_2011">145</span> versus <span data-fill="ni_rate_2011">149</span> per 100,000).</p>
+            <p class="board-topic">By 2021, while the non-Indigenous rate remained unchanged at <span data-fill="ni_rate_2021">149</span>, the recorded First Nations rate had climbed <span data-fill="fn_rate_chg">56%</span> to <span data-fill="fn_rate_2021">226</span> per 100,000 &mdash; half as high again. Use Chart B to toggle between road-user mix and where patients live to inspect who carries that burden.</p>
+            <p class="board-caveat">Recorded rates vary with Census population denominators and how completely hospitals record Indigenous status; records with status not stated are excluded. These hospital records describe outcomes, not blame.</p>
+          </div>
+          <figure class="board-illustration">
+            <img src="img/photos/ch5-outback.jpg" alt="Photograph of the remote Great Central Road in outback Western Australia with red-earth shoulders." width="1280" height="960" loading="lazy">
+            <figcaption>Long distances, unsealed shoulders and high-speed rural roads drive remote trauma risk.</figcaption>
+          </figure>
+        </header>
+
+        <div class="board-explore" role="group" aria-label="Explore chapter 5">
+          <span class="explore-label">Explore</span>
+          <div class="explore-controls"></div>
+          <output class="board-chip" aria-live="off"></output>
+        </div>
+
+        <div class="board-grid">
+          <figure class="panel is-primary" id="ch5-a">
+            <span class="panel-tag" aria-hidden="true">A</span>
+            <h3 class="panel-title">First Nations recorded hospitalisations are 1.5 times the rate for everyone else (2021)</h3>
+            <p class="panel-sub">Hospitalisations per 100,000 people &middot; First Nations vs non-Indigenous &middot; 2011, 2016 and 2021</p>
+            <div class="panel-chart" role="img" aria-label="Line chart of hospitalisations per 100,000 people in 2011, 2016 and 2021: recorded First Nations and non-Indigenous rates start level, then First Nations rises well above."></div>
+          </figure>
+          <figure class="panel is-supporting" id="ch5-b">
+            <span class="panel-tag" aria-hidden="true">B</span>
+            <h3 class="panel-title">Pedestrians are <span data-fill="fn_ped_share0">11%</span> of First Nations hospitalisations, <span data-fill="ni_ped_share0">6%</span> of everyone else&rsquo;s</h3>
+            <p class="panel-sub">Share of each group&rsquo;s hospitalisations, by road user &middot; pooled 2016&ndash;21</p>
+            <div class="panel-chart" role="img" aria-label="Paired horizontal bars of each group's hospitalisations by road user, as shares within the group; pedestrians are a larger share for First Nations people."></div>
+          </figure>
+        </div>
+
+        <footer class="board-foot">
+          <p class="board-source">Source: BITRE Hospitalised Injury Data (First Nations tables); ABS back-cast First Nations population estimates (2011, 2016, 2021). Suppressed (n.p.) cells excluded.</p>
+        </footer>
+
+        <div class="story-turn">
+          <p>Human geography shapes much of that disparity. Pedestrians make up <span data-fill="fn_ped_share">11.0%</span> of First Nations crash admissions &mdash; nearly double the <span data-fill="ni_ped_share">6.3%</span> share for other Australians &mdash; and <span data-fill="c5_fn_remote_within">24%</span> of First Nations patients live in remote communities (versus <span data-fill="c5_ni_remote_within">1.8%</span>), where long trips on high-speed rural roads raise crash risk and remote survivors stay <span data-fill="fn_stay_remote">6.1</span> days in hospital versus <span data-fill="ni_stay_remote">4.9</span> days.</p>
+          <p>Could improved hospital recording or Census population growth explain the rise away? Even after testing population growth (+22%), Census denominator choices and generous corrections for Indigenous identification, <strong>57&ndash;76% of the decade&rsquo;s count rise remains real</strong> &mdash; anchored by a 41% per-person climb in remote areas where identification was already near-complete. Documented barriers to obtaining a driver licence and a sharp post-2020 jump in motorcycle injuries that no published study yet explains point to structural gaps hospital records alone cannot solve.</p>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /.chapters -->
+
+    <!-- ======================== CLOSING VERDICT ======================== -->
+    <section class="closing-section" id="takeaways" aria-labelledby="takeaways-h">
+      <div class="closing-essay">
+        <p class="closing-kicker">The Verdict &middot; Why the Injury Toll Didn&rsquo;t Fall</p>
+        <h2 id="takeaways-h">Safer cars solved half the road toll. Unprotected Australians carry the rest.</h2>
+        <div class="closing-essay-body">
+          <p>Over the decade from 2011 to 2021, seatbelts, stronger cabins, enforcement and trauma care helped push road fatalities down &mdash; yet nearly 40,000 Australians still entered hospital wards every year because &ldquo;the road toll&rdquo; is no longer one single crash problem.</p>
+          <p>Beneath a flat national rate, three distinct burdens emerged outside the protection of a modern car cabin: <strong>riders &mdash; led by over-65 cyclists &mdash; filling wards largely through solo falls and street hazards</strong>; <strong>walkers &mdash; especially over-75s &mdash; absorbing lethal urban impact speeds</strong>; and <strong>First Nations and remote communities facing long rural roads and structural barriers</strong>.</p>
+          <p>That is why no single silver-bullet policy can cut national crash hospitalisations by more than about 2% on its own. Lowering the injury toll takes a Safe System package &mdash; slower urban streets with raised crossings, separated cycleways and maintained paths, sealed rural shoulders, and linked national injury data.</p>
+        </div>
+      </div>
+
+      <div class="next-pages-wrap">
+        <nav class="next-pages" aria-label="Explore the rest of this investigation">
+          <a class="next-card" href="solutions.html">
+            <span class="next-kicker">Part II &middot; What Lowers the Toll</span>
+            <strong>Solutions &amp; Personal Actions</strong>
+            <span>See the Safe System street fixes, ranked policy measures, 2031 ageing outlook, and filter actions by your role.</span>
+          </a>
+          <a class="next-card" href="causes.html">
+            <span class="next-kicker">Part III &middot; Behind the Data (4 Checks)</span>
+            <strong>Behind the Data (4 Checks)</strong>
+            <span>Inspect shift-share decomposition, state counting breaks, April 2020 hospital comparators and First Nations bounds.</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p><strong>Beyond the Road Toll</strong> &middot; Team Shu &middot; COS30045 Data Visualisation &middot; Swinburne University of Technology &middot; 2026</p>
+      <p>Primary data: BITRE Hospitalised Injury Data &amp; ARDD; ABS Population Estimates.</p>
+    </div>
+    <div>
+      <p><a href="index.html">Investigation</a> &middot; <a href="solutions.html">Solutions</a> &middot; <a href="causes.html">Behind the Data</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/vendor/d3.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/facts.js"></script>
+<script src="js/charts/ch1.js"></script>
+<script src="js/charts/ch2.js"></script>
+<script src="js/charts/ch3.js"></script>
+<script src="js/charts/ch4.js"></script>
+<script src="js/charts/ch5.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
