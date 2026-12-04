@@ -538,7 +538,7 @@
       function updateTextA() {
         var v = bus.get().aView;
         titleElA.textContent = titleA(v);
-        subElA.textContent = subA(v);
+        subElA.innerHTML = subA(v) + ' \u00b7 <a href="causes.html#c4">see the check</a>';
         hostA.setAttribute('aria-label', describeA(v));
       }
       function updateTextB() {

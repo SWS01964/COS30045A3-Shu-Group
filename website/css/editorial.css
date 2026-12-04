@@ -1232,3 +1232,33 @@ a:hover {
 }
 .site-footer p { margin: 0 0 4px; }
 .site-footer strong { color: var(--ink); }
+.footer-meta {
+  max-width: calc(var(--board-w) + 2 * var(--gutter));
+  margin: 16px auto 0;
+  padding: 16px var(--gutter) 0;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 16px;
+}
+.footer-block h2 {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.footer-block ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.footer-block li {
+  margin: 0 0 4px;
+}
+.footer-block li:last-child {
+  margin-bottom: 0;
+}
