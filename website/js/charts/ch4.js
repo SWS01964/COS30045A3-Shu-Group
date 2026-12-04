@@ -368,7 +368,7 @@
       }
       function rowLabelB(u) {
         var m = monthNow(), r = rowFor(u, m);
-        return lab(u) + ': ' + dirPhrase(r, m) + ' (' + N(r[2019]) + ' to ' + N(r[2020]) + '). Show it in chart A.';
+        return lab(u) + ' ' + sp(r.pct_2020_vs_2019, 0) + ': ' + dirPhrase(r, m) + ' (' + N(r[2019]) + ' to ' + N(r[2020]) + '). Show it in chart A.';
       }
 
       function buildB(w) {
@@ -415,6 +415,7 @@
           .on('keydown', function (e, d) { onKey(d)(e); });
         B.rows.append('rect').attr('class', 'c4-rowbg').attr('x', 0).attr('y', 0).attr('width', w).attr('height', rowH - 4).attr('rx', 4);
         B.rows.append('text').attr('class', 'c4-halo c4-cat').attr('x', 4).attr('y', 18).text(function (d) { return lab(d); });
+        B.rows.each(function () { this.appendChild(document.createTextNode(' ')); });
         B.rows.append('rect').attr('class', 'c4-bar').attr('y', 24).attr('height', 26);
         B.rows.append('text').attr('class', 'c4-halo c4-val').attr('y', 38).attr('dy', '0.35em');
         B.rows.append('rect').attr('class', 'c4-focus').attr('x', 0).attr('y', 0).attr('width', w).attr('height', rowH - 4).attr('rx', 4);
@@ -470,6 +471,42 @@
           ', shown as a dashed reference line. Select a bar to show that road user in chart A.');
       }
 
+      /* ============================================================== tables */
+      var numEl = board.querySelector('details.board-numbers');
+      var subNumEl = null;
+      function updateTables() {
+        if (!numEl) return;
+        var st = bus.get(), u = st.roadUser, m = st.month;
+        Viz.fillTable(numEl, rowsBy[u], [
+          { key: 'month', label: 'Month', text: true },
+          { key: 2020, label: '2020', format: N },
+          { key: 2019, label: '2019', format: N },
+          { key: 'pct_2020_vs_2019', label: '2020 vs 2019', format: function (v) { return sp(v, 1); } },
+          { key: 'base_min', label: '2015–19 min', format: N },
+          { key: 'base_mean', label: '2015–19 avg', format: N },
+          { key: 'base_max', label: '2015–19 max', format: N }
+        ], {
+          caption: 'Chart A: Monthly crash admissions for ' + PLURAL[u] + ', 2020 vs 2019 and 2015–19 range',
+          summary: 'Part 04 — The 2020 Natural Experiment'
+        });
+        if (!subNumEl) {
+          subNumEl = mk('div', 'board-subtable');
+          numEl.appendChild(subNumEl);
+        }
+        var bRows = order.concat(['All road users']).map(function (ru) {
+          var r = rowFor(ru, m);
+          return { ru: ru, y19: r[2019], y20: r[2020], chg: r.pct_2020_vs_2019 };
+        });
+        Viz.fillTable(subNumEl, bRows, [
+          { key: 'ru', label: 'Road user', text: true, format: lab },
+          { key: 'y19', label: m + ' 2019', format: N },
+          { key: 'y20', label: m + ' 2020', format: N },
+          { key: 'chg', label: 'Change', format: function (v) { return sp(v, 0); } }
+        ], {
+          caption: 'Chart B: Change in admissions by road user, ' + m + ' 2020 vs ' + m + ' 2019'
+        });
+      }
+
       /* ================================================================ link */
       bus.on(function (st, changed, source) {
         var userChanged = changed.indexOf('roadUser') >= 0, monthChanged = changed.indexOf('month') >= 0;
@@ -479,6 +516,7 @@
         if (userChanged) { textA(st); updateA(true); }
         if (monthChanged) { textA(st); moveGuide(); }
         updateB(monthChanged);
+        updateTables();
 
         if (source !== 'panel-a') Viz.flash(panelA);
         if (source !== 'panel-b') Viz.flash(panelB);
@@ -499,6 +537,7 @@
       var st0 = bus.get();
       textA(st0); setChip(st0);
       updateB(false);
+      updateTables();
     }
   };
 })();

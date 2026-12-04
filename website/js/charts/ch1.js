@@ -72,16 +72,16 @@
         return s + ' Selected year ' + year + ': ' + Viz.fmt.int(r.hosp) + ' admitted, ' + Viz.fmt.int(r.road_deaths) + ' road deaths.';
       }
       function titleB(year) {
-        return 'For every road death in ' + year + ', ' + perDeath(rowOf(year)) + ' people were admitted to hospital';
+        return 'For every road death in ' + year + ', there were ' + perDeath(rowOf(year)) + ' hospital admissions';
       }
       function captionB(year) {
         var r = rowOf(year);
-        return Viz.fmt.int(r.hosp) + ' admitted, ' + Viz.fmt.int(r.road_deaths) + ' road deaths';
+        return Viz.fmt.int(r.hosp) + ' admissions, ' + Viz.fmt.int(r.road_deaths) + ' road deaths';
       }
       function describeB(year) {
         var r = rowOf(year), n = perDeath(r);
         return 'Unit chart for ' + year + ' of ' + (n + 1) + ' squares: one solid square for the road death and ' + n +
-          ' outlined squares for the people admitted to hospital (' + Viz.fmt.int(r.hosp) + ' admitted, ' + Viz.fmt.int(r.road_deaths) +
+          ' outlined squares for the hospital admissions (' + Viz.fmt.int(r.hosp) + ' admissions, ' + Viz.fmt.int(r.road_deaths) +
           ' road deaths). Admissions per road death rose from ' + Math.round(base.hosp_per_death) +
           ' in 2011 to ' + Math.round(last.hosp_per_death) + ' in 2021; use the year arrows to step through.';
       }
@@ -315,7 +315,7 @@
 
       /* ================================================= panel B ===== */
       var titleElB = panelB.querySelector('.panel-title');
-      panelB.querySelector('.panel-sub').textContent = 'One square is one person \u00b7 the selected year \u00b7 ' + Y0 + '\u2013' + Y1;
+      panelB.querySelector('.panel-sub').textContent = 'One square is one admission \u00b7 the selected year \u00b7 ' + Y0 + '\u2013' + Y1;
       var b0Ratio = Math.round(base.hosp_per_death), b1Ratio = Math.round(last.hosp_per_death);
       var bRatioChg = Math.round((b1Ratio / b0Ratio - 1) * 100);
       hostB.innerHTML =
@@ -325,7 +325,7 @@
         '<output class="ch1-step-year" aria-live="off"></output>' +
         '<button type="button" class="ch1-step" data-step="1" aria-label="Next year">›</button></div>' +
         '<p class="ch1-legend"><span class="ch1-sw is-dark" aria-hidden="true"></span> 1 road death <span class="ch1-sep" aria-hidden="true">·</span> ' +
-        '<span class="ch1-sw is-light" aria-hidden="true"></span> 1 person admitted</p></div>' +
+        '<span class="ch1-sw is-light" aria-hidden="true"></span> 1 admission</p></div>' +
         '<div class="ch1-units"></div>' +
         '<p class="ch1-caption"></p>' +
         '<div class="ch1-b-compare">' +
@@ -384,11 +384,46 @@
         renderUnits(animate);
       }
 
+      /* ================================================= data table ===== */
+      var numEl = board.querySelector('details.board-numbers');
+      function updateTable() {
+        if (!numEl) return;
+        var mode = bus.get().mode;
+        if (mode === 'counts') {
+          Viz.fillTable(numEl, all, [
+            { key: 'year', label: 'Year', format: function (v) { return String(v); } },
+            { key: 'hosp', label: 'Hospitalisations', format: function (v) { return Viz.fmt.int(v); } },
+            { key: 'hosp_idx', label: 'Hosp. index (2011=100)', format: function (_, r) { return idx(r.hosp / base.hosp * 100); } },
+            { key: 'road_deaths', label: 'Road deaths', format: function (v) { return Viz.fmt.int(v); } },
+            { key: 'deaths_idx', label: 'Deaths index (2011=100)', format: function (_, r) { return idx(r.road_deaths / base.road_deaths * 100); } },
+            { key: 'population', label: 'Population', format: function (v) { return Viz.fmt.int(v); } },
+            { key: 'pop_idx', label: 'Pop. index (2011=100)', format: function (_, r) { return idx(r.population / base.population * 100); } },
+            { key: 'hosp_per_death', label: 'Admissions per death', format: function (_, r) { return String(perDeath(r)); } }
+          ], {
+            caption: 'Charts A & B: Annual crash hospitalisations, road deaths, population (2011 = 100) and admissions per death, ' + Y0 + '–' + Y1,
+            summary: 'Part 01 — The National Paradox'
+          });
+        } else {
+          Viz.fillTable(numEl, all, [
+            { key: 'year', label: 'Year', format: function (v) { return String(v); } },
+            { key: 'hosp_per_100k', label: 'Hosp. per 100,000', format: function (v) { return Viz.fmt.dp(v, 1); } },
+            { key: 'hosp_idx', label: 'Hosp. rate index (2011=100)', format: function (_, r) { return idx(r.hosp_per_100k / base.hosp_per_100k * 100); } },
+            { key: 'deaths_per_100k', label: 'Deaths per 100,000', format: function (v) { return rate2(v); } },
+            { key: 'deaths_idx', label: 'Death rate index (2011=100)', format: function (_, r) { return idx(r.deaths_per_100k / base.deaths_per_100k * 100); } },
+            { key: 'hosp_per_death', label: 'Admissions per death', format: function (_, r) { return String(perDeath(r)); } }
+          ], {
+            caption: 'Charts A & B: Rates per 100,000 people (2011 = 100) and admissions per death, ' + Y0 + '–' + Y1,
+            summary: 'Part 01 — The National Paradox'
+          });
+        }
+      }
+
       /* ================================================= link ===== */
       bus.on(function (state, changed, source) {
         if (changed.indexOf('mode') >= 0) {
           renderA(true);
           seg.set(state.mode, true);
+          updateTable();
         }
         if (changed.indexOf('year') >= 0) {
           showYear(state.year);
@@ -396,13 +431,14 @@
           updateB(source !== 'init');
           if (source === 'panel-b') Viz.flash(panelA);
           else if (source === 'panel-a') Viz.flash(panelB);
-          if (source !== 'init') Viz.announce(state.year + ': ' + perDeath(rowOf(state.year)) + ' people admitted for every road death');
+          if (source !== 'init') Viz.announce(state.year + ': ' + perDeath(rowOf(state.year)) + ' hospital admissions for every road death');
         }
         setChip();
       });
 
       Viz.responsive(hostA, function (w) { widthA = w; buildA(); renderA(false); });
       Viz.responsive(hostB, function (w) { widthB = w; layoutB(); updateB(false); });
+      updateTable();
       setChip();
     }
   };
