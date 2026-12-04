@@ -1,0 +1,7 @@
+step,value,pct_of_rise
+1. Rise in First Nations admissions 2011->2021,1053.0,100.0
+2. Population growth +22.03% applied to 2011 count: expected rise,257.1442059819624,24.42015251490621
+3. Identification 88% -> 100% (x1/0.88 = +13.64%) applied to the 2011 count alone,159.13636363636377,15.112665112665125
+"4a. Remainder, additive (1 - 2 - 3), as the file's section 3 does",636.7194303816739,60.46718237242866
+"4b. Remainder, multiplicative: 2021 count - 2011 x pop growth x 1/0.88",601.6543113841335,57.13716157494145
+5. Remainder after population growth only (2021 count - 2011 x pop growth),795.8557940180376,75.5798474850938

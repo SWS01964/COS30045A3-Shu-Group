@@ -1,0 +1,24 @@
+measure,indicator,unit,baseline_2017_19,value_2021,data_we_lack
+M1,"Urban pedestrian, cyclist and motorcyclist admissions hit by car or heavy vehicle (Major Cities residents)",admissions a year,5074.0,4613.0,"speed at the crash, street location, walking and riding exposure"
+M1,Pedestrian admissions (national),"per 100,000 population",10.80136376610195,9.086870010105347,walking exposure; crash site (residence is not crash site)
+M2,"Single-vehicle admissions, car occupants + motorcyclists, Regional + Remote residents",admissions a year,5040.666666666667,5107.0,crash location and road star rating; traffic volume (residence is not crash site)
+M2,"Collisions with another motor vehicle, same group",admissions a year,3119.0,3183.0,junction type; crash location
+M3,"Car-occupant and motorcyclist admissions (national; reach only, cannot isolate speed)","per 100,000 population",116.91131725372537,110.59585106129504,"speed and compliance data, camera coverage, distance travelled"
+M4,Cyclist admissions hit by car or heavy vehicle (national),"per 100,000 population",6.4671885169268295,6.3226550541607045,"kilometres cycled, route length and type, crash site"
+M4,"Same, cyclists aged 65+","per 100,000 aged 65+",3.720808752172084,5.308029100979807,kilometres cycled by age
+M5,"Cyclist admissions, path-hazard counterparties (national)","per 100,000 population",15.783592353163746,18.13870067569872,cycling exposure; hazard type on non-collision falls; e-bike share
+M5,"Same, cyclists aged 65+","per 100,000 aged 65+",10.772559354034783,14.463799821010477,cycling exposure by age
+M6,Pedestrians hit by car/pick-up/van (national),"per 100,000 population",9.486411842405523,8.031796414244786,share of the fleet with AEB; speed and light at the crash
+M6,Car occupants in collision with car/pick-up/van (national),"per 100,000 population",41.772383886556135,38.9676443578168,share of the fleet with AEB
+M7,Pedestrians 65+ hit by a motor vehicle,"per 100,000 aged 65+",14.305530564107153,10.940566531277156,walking exposure; crossing type at the crash
+M7,"In-hospital deaths per 1,000 admitted, same group","deaths per 1,000 admitted",45.50625711035267,,deaths for 2020-21 are incomplete
+M8,First Nations car-occupant admissions,admissions a year,1015.6666666666666,1158.0,"licence status, vehicle access; Indigenous status in crash data; kilometres driven"
+M8,"First Nations car-occupant admissions (back-cast ABS population, all ages)","per 100,000 First Nations people",108.81853575727052,117.71773969741052,licence holding; the First Nations count is a lower bound (status not stated)
+M9,"In-hospital deaths per 1,000 admitted (national)","deaths per 1,000 admitted",4.966998358293966,,"30-day linked deaths, disability outcomes, retrieval and transport times"
+M9,"In-hospital deaths per 1,000 admitted, Remote residents","deaths per 1,000 admitted",4.453681710213777,,time to hospital; crash site; deaths before arrival
+M9,"Survivors' average stay, Remote residents",days,5.403220996122875,5.8877917414721725,rehabilitation and disability outcomes
+M10,Cyclists 65+ admitted after non-collision crashes,"per 100,000 aged 65+",7.868824969539161,10.476983203680666,kilometres cycled by age; e-bike share; falls prevention reach
+M11,Car passengers aged 0-7 admitted,"per 100,000 aged 0-7",13.295736737399524,11.649147104458873,restraint use and fit
+M11,First Nations children 0-7 admitted,admissions a year,76.33333333333333,86.0,"restraint use; First Nations 0-7 population (age bands straddle 5-year groups, so no rate)"
+E1,Share of admissions with residence 'Missing',% of admissions,2.6499431794267436,1.5922035185419565,this is itself the data-quality indicator
+E1,Share of admissions with counterparty 'Other and unspecified',% of admissions,11.445767919525233,11.755473990634096,linked police-hospital record would replace it
