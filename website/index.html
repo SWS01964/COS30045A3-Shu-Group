@@ -90,7 +90,7 @@
         <div class="hero-lead">
           <p class="hero-kicker">Road Safety &middot; Data Investigation &middot; Australia</p>
           <h1>Beyond the Road Toll</h1>
-          <p class="standfirst">Between 2011 and 2021 Australia celebrated a falling road fatality toll, yet nearly 40,000 people were still wheeled into hospital wards after crashes each year. Eleven years of hospital records reveal why injuries refused to fall &mdash; and who is carrying the hidden burden.</p>
+          <p class="standfirst">Between 2011 and 2021 Australia celebrated a falling road fatality toll, yet road crashes still led to nearly 40,000 hospital admissions each year. Eleven years of hospital records reveal why injuries refused to fall &mdash; and who is carrying the hidden burden. Raw counts depend on population size, so groups and states of different sizes are compared per 100,000 people where we can.</p>
           <div class="byline-bar">
             <span>By <strong>Team Shu</strong> &middot; Data Visualisation Desk</span>
             <span class="byline-meta">2026 &middot; BITRE &amp; ABS (2011&ndash;2021)</span>
@@ -110,13 +110,14 @@
           </div>
           <div class="stat-cell">
             <span class="stat-value is-rise" data-fill="hosp_2021">39,505</span>
-            <span class="stat-label">Australians admitted to hospital after road crashes in 2021 (+<span data-fill="hosp_chg">16%</span>) &mdash; <span data-fill="per_day_2021">108</span> people a day</span>
+            <span class="stat-label">Hospital admissions after road crashes in 2021 (+<span data-fill="hosp_chg">16%</span>) &mdash; <span data-fill="per_day_2021">108</span> admissions a day</span>
           </div>
           <div class="stat-cell">
             <span class="stat-value is-rise"><span data-fill="per_death_2021">35</span>&times;</span>
             <span class="stat-label">Hospital admissions for every road death in 2021, up from <span data-fill="c1_per_death_2011">27</span> in 2011</span>
           </div>
         </div>
+        <p class="stat-rail-note">These are hospital admissions, not people: someone admitted twice counts twice, and records are by home address, not crash location.</p>
       </div>
 
       <nav class="story-roadmap-wrap" aria-label="The 5-part investigation arc">
@@ -141,7 +142,7 @@
           <div class="board-head-copy">
             <p class="board-kicker"><span class="part-num">Part 01</span> &middot; The National Paradox</p>
             <h2 id="ch1-h">Between 2011 and 2021 the road toll fell. The injury toll did not.</h2>
-            <p class="board-topic">Every year, national road-safety headlines focus on a single headline number: fatalities. Between 2011 and 2021, road deaths fell <span data-fill="deaths_chg">11.5%</span> (before rising again to 1,314 in 2025). Hospital wards told a very different story: crash admissions climbed <span data-fill="hosp_chg">16%</span> to <span data-fill="hosp_2021">39,505</span> &mdash; <span data-fill="per_day_2021">108</span> Australians a day, or <span data-fill="per_death_2021">35</span> hospital admissions for every death on the road, up from <span data-fill="c1_per_death_2011">27</span> in 2011.</p>
+            <p class="board-topic">Every year, national road-safety headlines focus on a single headline number: fatalities. Between 2011 and 2021, road deaths fell <span data-fill="deaths_chg">11.5%</span> (before rising again to 1,314 in 2025). Hospital wards told a very different story: crash admissions climbed <span data-fill="hosp_chg">16%</span> to <span data-fill="hosp_2021">39,505</span> &mdash; <span data-fill="per_day_2021">108</span> admissions a day, or <span data-fill="per_death_2021">35</span> hospital admissions for every death on the road, up from <span data-fill="c1_per_death_2011">27</span> in 2011.</p>
             <p class="board-topic">Switch Chart A to <em>Per 100,000</em> to see what sits behind the raw climb: adjusted for population, the national injury rate sat stubbornly flat, edging from <span data-fill="rate_2011">152.3</span> to <span data-fill="rate_2021">153.8</span> per 100,000 residents. Step through the years in Chart B to track how far non-fatal trauma has pulled away from the fatality count.</p>
           </div>
           <figure class="board-illustration">
@@ -165,9 +166,9 @@
           </figure>
           <figure class="panel is-supporting" id="ch1-b">
             <span class="panel-tag" aria-hidden="true">B</span>
-            <h3 class="panel-title">For every road death in 2021, <span data-fill="per_death_2021">35</span> people were admitted to hospital</h3>
-            <p class="panel-sub">One square is one person &middot; use arrows to step through 2011&ndash;2021</p>
-            <div class="panel-chart" role="img" aria-label="Unit chart for 2021: one road death and the people admitted to hospital for each death."></div>
+            <h3 class="panel-title">For every road death in 2021, there were <span data-fill="per_death_2021">35</span> hospital admissions</h3>
+            <p class="panel-sub">One square is one admission &middot; use arrows to step through 2011&ndash;2021</p>
+            <div class="panel-chart" role="img" aria-label="Unit chart for 2021: one road death and the hospital admissions for each death."></div>
           </figure>
         </div>
 
@@ -265,7 +266,7 @@
             <span class="panel-tag" aria-hidden="true">B</span>
             <h3 class="panel-title">Pedestrians aged 75+: <span data-fill="ped75_died_per1000">61</span> deaths per 1,000 admitted, against <span data-fill="all75_died_per1000">28</span> for all road users</h3>
             <p class="panel-sub">Deaths in hospital per 1,000 admitted, by age band &middot; selected road user vs all road users &middot; 2011&ndash;19</p>
-            <div class="panel-chart" role="img" aria-label="Dot plot by age band of deaths in hospital per 1,000 people admitted, pedestrians against all road users; the gap is widest for the oldest ages."></div>
+            <div class="panel-chart" role="img" aria-label="Dot plot by age band of deaths in hospital per 1,000 admitted, pedestrians against all road users; the gap is widest for the oldest ages."></div>
           </figure>
         </div>
 
@@ -387,7 +388,7 @@
         <p class="closing-kicker">The Verdict &middot; Why the Injury Toll Didn&rsquo;t Fall</p>
         <h2 id="takeaways-h">Safer cars solved half the road toll. Unprotected Australians carry the rest.</h2>
         <div class="closing-essay-body">
-          <p>Over the decade from 2011 to 2021, seatbelts, stronger cabins, enforcement and trauma care helped push road fatalities down &mdash; yet nearly 40,000 Australians still entered hospital wards every year because &ldquo;the road toll&rdquo; is no longer one single crash problem.</p>
+          <p>Over the decade from 2011 to 2021, seatbelts, stronger cabins, enforcement and trauma care helped push road fatalities down &mdash; yet road crashes still caused nearly 40,000 hospital admissions every year because &ldquo;the road toll&rdquo; is no longer one single crash problem.</p>
           <p>Beneath a flat national rate, three distinct burdens emerged outside the protection of a modern car cabin: <strong>riders &mdash; led by over-65 cyclists &mdash; filling wards largely through solo falls and street hazards</strong>; <strong>walkers &mdash; especially over-75s &mdash; absorbing lethal urban impact speeds</strong>; and <strong>First Nations and remote communities facing long rural roads and structural barriers</strong>.</p>
           <p>That is why no single silver-bullet policy can cut national crash hospitalisations by more than about 2% on its own. Lowering the injury toll takes a Safe System package &mdash; slower urban streets with raised crossings, separated cycleways and maintained paths, sealed rural shoulders, and linked national injury data.</p>
         </div>
