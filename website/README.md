@@ -1,11 +1,14 @@
 # Beyond the Road Toll: website
 
-A static, single-page D3 v7 data story (COS30045). Plain HTML, CSS and JS: no build step, no CDN at runtime, all paths relative. Source of truth for layout is `report/LAYOUT_SPEC.md`; copy is `report/STORYBOARD.md` v2; numbers are traced in `data/processed/KEY_NUMBERS.md`.
+A static, three-page D3 v7 data story (COS30045): `index.html`, `solutions.html` and `causes.html`. Plain HTML, CSS and JS: no build step, no CDN at runtime (D3 and self-hosted `Newsreader` / `Public Sans` variable `.woff2` fonts are served locally), all paths relative. Source of truth for layout is `report/LAYOUT_SPEC.md`; copy is `report/STORYBOARD.md` v2; numbers are traced in `data/processed/KEY_NUMBERS.md`.
 
 ## Structure
 Page structure and copy follow the team's dashboard plan (§2 copy, §3 board component). Numbers are traced in `data/processed/KEY_NUMBERS.md`.
 ```
-index.html            hero + Five findings, five <section class="board" id="ch1..ch5">, closing, methods, downloads
+index.html            hero + Five findings, five <section class="board" id="ch1..ch5">, closing, references, photo credits
+solutions.html        Safe System street map, three <section class="board" id="s1..s3">, personal guide, photo credits
+causes.html           four statistical checks <section class="board" id="c1..c4">
+fonts/                self-hosted Newsreader & Public Sans variable .woff2 files + SIL OFL 1.1 (OFL.txt)
 css/tokens.css        :root tokens, light + dark (incl. --board-tint, --panel)   (shared)
 css/base.css          reset, typography, focus rings, reduced motion              (shared)
 css/layout.css        masthead, sticky nav, hero, boards (band, header, Explore bar, grid, panels), closing, methods (shared)
