@@ -247,6 +247,8 @@
       function pin(group) {
         pinned = pinned === group ? null : group;
         bus.set({ focus: pinned }, 'pin');
+        /* hover may already have set focus to this group, so the bus fires nothing: sync directly */
+        syncFocus(); setChip();
       }
       hlBtns.forEach(function (b) {
         var st = b.getAttribute('data-group');

@@ -360,14 +360,22 @@
           if (e.pointerType === 'touch') return;
           if (document.activeElement !== node) tip.hide();
         });
+        node.addEventListener('pointerdown', function (e) {
+          node.__lastPointer = e.pointerType;
+          node.__tapPending = e.pointerType === 'touch';
+        });
+        node.addEventListener('pointercancel', function () { node.__tapPending = false; });
         node.addEventListener('click', function (e) { /* tap: first tap opens, second closes */
-          if (e.pointerType !== 'touch') return; /* mouse = hover, keyboard = focus */
+          var pt = e.pointerType || node.__lastPointer;
+          node.__tapPending = false;
+          if (pt !== 'touch') return; /* mouse = hover, keyboard = focus */
           if (tipOwner === node) { tip.hide(); node.__tipTouch = false; return; }
           node.__tipTouch = true;
           tip.show(html(), e.clientX, e.clientY, node);
         });
         node.addEventListener('focus', function () {
           if (node.__tipNamed) node.setAttribute('aria-label', plainText(html()));
+          if (node.__tapPending) return; /* focus from a tap: the click opens the tip */
           var r = node.getBoundingClientRect();
           tip.show(html(), r.left + r.width / 2, r.top + r.height / 2, node);
           node.__tipTouch = false;

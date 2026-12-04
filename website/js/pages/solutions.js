@@ -637,7 +637,8 @@
         bus.set({ selected: id, actor: 'all', chapter: 'all' }, 'jump');
         selA.value = 'all';
         selC.value = 'all';
-        var target = window.innerWidth < 980 ? board.querySelector('#s2-b') : board.querySelector('#s2');
+        /* scroll to the details panel at every width (it sits beside the matrix on wide screens, below it on phones) */
+        var target = board.querySelector('#s2-b');
         if (target) target.scrollIntoView({ behavior: Viz.reducedMotion() ? 'auto' : 'smooth', block: 'start' });
         if (dosTitle) {
           try { dosTitle.focus({ preventScroll: true }); } catch (e) { dosTitle.focus(); }

@@ -424,8 +424,8 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (!shown) return;
-      if (e.key === 'Escape') {
+      if (e.key !== 'Escape') return;
+      if (shown) {
         var key = shown.key;
         var inside = e.target instanceof Element && e.target.closest('[data-nav-item], .nav-flyout');
         closePanel();
@@ -433,6 +433,12 @@
           var btn = document.getElementById('nav-toggle-' + key);
           if (btn) btn.focus();
         }
+        return;
+      }
+      /* phone menu: close it and return focus to the Menu button */
+      if (nav.classList.contains('is-open')) {
+        setMobileOpen(false);
+        if (menuToggle) menuToggle.focus();
       }
     });
 

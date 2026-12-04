@@ -1427,3 +1427,15 @@ a:hover {
 .footer-block li:last-child {
   margin-bottom: 0;
 }
+
+/* Phones: small labels at 12px (chapter numbers, Explore, eyebrows), easier for older readers */
+@media (max-width: 719px) {
+  .roadmap-label,
+  .story-roadmap a span,
+  .explore-label,
+  .panel-tag,
+  .ev-label,
+  .next-kicker,
+  .story-turn .story-turn-next strong,
+  .footer-block h2 { font-size: 12px; }
+}
