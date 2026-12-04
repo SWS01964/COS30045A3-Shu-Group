@@ -1,0 +1,6 @@
+method,volume,unit_cost,price_year,annual_cost_native_$m,factor,annual_cost_2025Q4_$m
+"A. Bed days x cost per patient day, all admitted acute (derived $6,415/2.41)",210074,2661.8257261410786,2324,559.1803775933608,1.0551947198190854,590.0441818629567
+"A. Bed days x cost per patient day, overnight (derived $13,126/4.5)",210074,2916.8888888888887,2324,612.7625164444444,1.0551947198190854,646.5837718552332
+"B. Admissions x overnight average cost ($13,126)",39598,13126.0,2324,519.763348,1.0551947198190854,548.4515403650897
+"B. Admissions x all-acute average cost ($6,415; includes same-day; floor)",39598,6415.0,2324,254.02117,1.0551947198190854,268.0417973062663
+"C. Admissions x BITRE/ANU medical-related cost per hospitalised injury ($39,800, 2020$; hospital+medical+paramedical)",39598,39800.0,2020,1576.0004,1.244240488667018,1960.9235078354156

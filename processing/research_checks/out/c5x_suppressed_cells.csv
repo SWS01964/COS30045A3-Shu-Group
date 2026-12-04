@@ -1,0 +1,13 @@
+block,years,cells,np_cells
+age,"2011, 2016, 2021 (checks 1-4, 6)",72,0
+age,"2016-21 (check 7, pooled profiles)",144,0
+age,all years 2011-21,264,4
+road_user,"2011, 2016, 2021 (checks 1-4, 6)",95,16
+road_user,"2016-21 (check 7, pooled profiles)",192,28
+road_user,all years 2011-21,351,62
+remoteness,"2011, 2016, 2021 (checks 1-4, 6)",36,0
+remoteness,"2016-21 (check 7, pooled profiles)",72,0
+remoteness,all years 2011-21,132,0
+counterparty,"2011, 2016, 2021 (checks 1-4, 6)",48,0
+counterparty,"2016-21 (check 7, pooled profiles)",96,0
+counterparty,all years 2011-21,176,0

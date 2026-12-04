@@ -1,0 +1,15 @@
+Group,Admissions a year dropped (residence Missing),Admissions a year dropped (age Missing)
+"M1a pedestrians, cyclists, motorcyclists hit by car/pick-up/van or heavy vehicle/bus, Major Cities residents",247.0,n/a (not filtered on age)
+"M2 car occupants + motorcyclists, Regional + Remote residents",695.7,n/a (not filtered on age)
+"M4 pedal cyclists hit by car/pick-up/van or heavy vehicle/bus, all ages",n/a (not filtered on residence),n/a (not filtered on age)
+M4 Major Cities residents,58.0,n/a (not filtered on age)
+M4 Regional residents,58.0,n/a (not filtered on age)
+M4 Remote residents,58.0,n/a (not filtered on age)
+M4 of which aged 65+,n/a (not filtered on residence),0.0
+M5 of which aged 65+,n/a (not filtered on residence),0.0
+M7a pedestrians aged 65+ hit by a motor vehicle,n/a (not filtered on residence),0.0
+"M10 pedal cyclists 65+, non-collision (falls)",n/a (not filtered on residence),0.0
+M11 car passengers aged 0-7 (national),n/a (not filtered on residence),0.0
+M9 Major Cities residents,"1,049.3",n/a (not filtered on age)
+M9 Regional residents,"1,049.3",n/a (not filtered on age)
+M9 Remote residents (all traffic admissions),"1,049.3",n/a (not filtered on age)

@@ -1,0 +1,7 @@
+layer,admissions,pct_of_rise
+Rise 2011->21,1053.0,100.0
+less population growth (back-cast),-257.1442059819624,-24.42015251490621
+less identification 88%->100% (multiplicative cross-term included),-194.2014826339041,-18.44268591015234
+= remainder (rate rise not explained by either),601.6543113841335,57.13716157494145
+"less not-stated reduction, scenario A (all 339 are First Nations)",-339.0,-32.193732193732195
+= remainder under the most generous stacking,262.6543113841335,24.94342938120926
