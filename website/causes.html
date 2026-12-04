@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behind the Data — Beyond the Road Toll</title>
+<meta name="description" content="Four statistical checks separating real road-crash risk in Australia from population growth, hospital-wide shocks and state counting rules.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23121212'/%3E%3Crect x='2' y='2' width='12' height='2.2' fill='%23B8291E'/%3E%3Cpath d='M3 12h10M3 8.5h7' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/nav.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to behind the data</a>
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+<header class="app-header">
+  <div class="header-main">
+    <div class="nav-container header-inner">
+      <a class="brand" href="index.html">Beyond the Road Toll</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li class="nav-item" data-nav-item="story">
+            <div class="nav-row">
+              <a href="index.html">Investigation</a>
+              <button type="button" id="nav-toggle-story" class="nav-sub-toggle" aria-label="More in Investigation" aria-expanded="false" aria-controls="nav-panel-story">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="nav-item" data-nav-item="solutions">
+            <div class="nav-row">
+              <a href="solutions.html">Solutions</a>
+              <button type="button" id="nav-toggle-solutions" class="nav-sub-toggle" aria-label="More in Solutions" aria-expanded="false" aria-controls="nav-panel-solutions">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="nav-item" data-nav-item="causes">
+            <div class="nav-row">
+              <a href="causes.html" aria-current="page">Behind the Data</a>
+              <button type="button" id="nav-toggle-causes" class="nav-sub-toggle" aria-label="More in Behind the Data" aria-expanded="false" aria-controls="nav-panel-causes">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="header-bar">
+    <div class="nav-container header-bar-inner">
+      <nav class="section-tracker" aria-label="Checks on this page">
+        <a href="#c1" data-track="c1"><span class="tr-num">01</span> Decomposition</a>
+        <a href="#c2" data-track="c2"><span class="tr-num">02</span> State rules</a>
+        <a href="#c3" data-track="c3"><span class="tr-num">03</span> April 2020</a>
+        <a href="#c4" data-track="c4"><span class="tr-num">04</span> First Nations</a>
+      </nav>
+      <button type="button" role="switch" aria-checked="false" class="theme-switch" id="theme-toggle">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span>Dark theme</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="load-error" class="load-error" role="alert" hidden></div>
+
+<main id="main">
+  <div class="shell">
+    <header class="hero" id="top">
+      <div class="hero-lead">
+        <p class="hero-kicker">Part III &middot; Methodology &amp; Stress-Tests &middot; Australia</p>
+        <h1>Behind the Data</h1>
+        <p class="standfirst">Every major turn in our investigation invites a fair sceptical question: how much of the 2011&ndash;2021 shift reflects real danger on Australian roads versus population growth, state counting rules, hospital-wide pandemic dips or better Indigenous identification? Four statistical checks put the numbers on trial.</p>
+        <div class="byline-bar">
+          <span>By <strong>Team Shu</strong> &middot; Research &amp; Evidence Verification</span>
+          <span class="byline-meta">BITRE, ABS ERP &amp; AIHW</span>
+        </div>
+      </div>
+
+      <div class="stat-rail-wrap" aria-label="Key verification figures">
+        <div class="stat-rail">
+          <div class="stat-cell">
+            <span class="stat-value">93.1%</span>
+            <span class="stat-label">Share of the +5,472 admission rise explained by population growth alone</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value is-rise">+20.6%</span>
+            <span class="stat-label">Per-person admission rise outside NSW and Victoria (2011&ndash;2021)</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value">70&ndash;92%</span>
+            <span class="stat-label">Share of April 2020&rsquo;s drop also seen in non-crash hospital admissions</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value is-accent2">57&ndash;76%</span>
+            <span class="stat-label">First Nations count rise surviving population and ID corrections</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="causes-section">
+      <div class="chapters">
+
+        <!-- ======================== CHECK 1: DECOMPOSITION ======================== -->
+        <section class="board" id="c1" aria-labelledby="c1-h">
+          <div class="board-inner">
+            <header class="board-head">
+              <p class="board-kicker"><span class="part-num">Check 01</span> &middot; Testing Part 01 &middot; Shift-Share Decomposition</p>
+              <h2 id="c1-h">Population growth explains 93% of the rise. Riders supply 75%.</h2>
+              <p class="board-topic">Direct age standardisation and shift-share decomposition overturn two common myths: an ageing population actually lowered expected admissions (&minus;491), and avoided deaths (~339 a year) could add at most 0.9% to total admissions.</p>
+              <div class="key-callout">
+                <span class="callout-stat">74.8%</span>
+                <p class="callout-text"><strong>Cyclists and motorcyclists supplied three-quarters of the net rise</strong> despite representing only 38.0% of the 2011 baseline.</p>
+              </div>
+            </header>
+
+            <div class="board-explore" role="group" aria-label="Explore check 1">
+              <span class="explore-label">Explore</span>
+              <div class="explore-controls"></div>
+              <output class="board-chip" aria-live="off"></output>
+            </div>
+
+            <div class="board-grid">
+              <figure class="panel is-primary" id="c1-a">
+                <span class="panel-tag" aria-hidden="true">A</span>
+                <h3 class="panel-title">Population growth accounts for +5,096 of the +5,472 rise</h3>
+                <p class="panel-sub">Shift-share decomposition of 2011&ndash;2021 admissions (+5,472) &middot; 2011 age structure held</p>
+                <div class="panel-chart" role="img" aria-label="Horizontal decomposition bars showing population growth +5,096, ageing -491, rate change +867, and net rise +5,472."></div>
+              </figure>
+              <figure class="panel is-supporting" id="c1-b">
+                <span class="panel-tag" aria-hidden="true">B</span>
+                <h3 class="panel-title">Cyclists, drivers and motorcyclists supplied the net rise</h3>
+                <p class="panel-sub">Share of the +5,472 net rise by road user &middot; 2011 to 2021</p>
+                <div class="panel-chart" role="img" aria-label="Diverging bars showing each road user's share of the +5,472 rise; cyclists +50.7%, car drivers +43.5%, motorcyclists +24.1%, while pedestrians and passengers fell."></div>
+              </figure>
+            </div>
+
+            <footer class="board-foot">
+              <p class="board-source">Source: BITRE National Hospitalised Injury Data; ABS Estimated Resident Population (30 June, single year of age). Avoided deaths (~339/yr) equal 0.9% of 39,505 admissions.</p>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ======================== CHECK 2: STATE PATHS ======================== -->
+        <section class="board" id="c2" aria-labelledby="c2-h">
+          <div class="board-inner">
+            <header class="board-head">
+              <p class="board-kicker"><span class="part-num">Check 02</span> &middot; Testing Part 01 &middot; State Counting Rules</p>
+              <h2 id="c2-h">Outside NSW and Victoria, per-person rates rose 21%</h2>
+              <p class="board-topic">Victoria (2012) and NSW (mid-2017) stopped counting emergency-department-only cases, pulling their lines down. Across the remaining six jurisdictions the per-person rate rose 20.6%.</p>
+              <div class="key-callout">
+                <span class="callout-stat is-rise">+47.2%</span>
+                <p class="callout-text"><strong>Tasmania led the per-person surge</strong>, followed by the NT (+45.1%) and Queensland (+41.8%) — click any bar in Chart B to trace its path.</p>
+              </div>
+            </header>
+
+            <div class="board-explore" role="group" aria-label="Explore check 2">
+              <span class="explore-label">Explore</span>
+              <div class="explore-controls"></div>
+              <output class="board-chip" aria-live="off"></output>
+            </div>
+
+            <div class="board-grid">
+              <figure class="panel is-primary" id="c2-a">
+                <span class="panel-tag" aria-hidden="true">A</span>
+                <h3 class="panel-title">Excluding NSW and Victoria, the rate climbed from 142.0 to 171.3 per 100,000</h3>
+                <p class="panel-sub">Admissions per 100,000 residents by state of residence &middot; 2011&ndash;2021</p>
+                <div class="panel-chart" role="img" aria-label="Multi-line chart of admissions per 100,000 residents by state, 2011 to 2021, highlighting the selected jurisdiction."></div>
+              </figure>
+              <figure class="panel is-supporting" id="c2-b">
+                <span class="panel-tag" aria-hidden="true">B</span>
+                <h3 class="panel-title">Change in per-person rate, 2011 to 2021, by jurisdiction</h3>
+                <p class="panel-sub">Percentage change in admissions per 100,000 &middot; select a bar to highlight its trend</p>
+                <div class="panel-chart" role="img" aria-label="Diverging horizontal bars of state per-person rate changes from 2011 to 2021, from Tasmania +47.2% to NSW -24.4%."></div>
+              </figure>
+            </div>
+
+            <footer class="board-foot">
+              <p class="board-source">Source: BITRE State &amp; Territory Workbook (excluding deaths within 30 days) divided by ABS state ERP (30 June).</p>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ======================== CHECK 3: APRIL 2020 DID ======================== -->
+        <section class="board" id="c3" aria-labelledby="c3-h">
+          <div class="board-inner">
+            <header class="board-head">
+              <p class="board-kicker"><span class="part-num">Check 03</span> &middot; Testing Part 04 &middot; Pandemic Hospital Comparators</p>
+              <h2 id="c3-h">Most of April 2020&rsquo;s drop was hospital-wide; the cyclist surge was falls</h2>
+              <p class="board-topic">In April 2020, medical admissions fell 29.7% and non-traffic trauma fell 22.7% &mdash; matching 70&ndash;92% of the 32.4% fall in road-crash admissions. Pedestrians (&minus;59.8%) and car passengers (&minus;52.7%) fell far beyond that baseline.</p>
+              <div class="key-callout">
+                <span class="callout-stat is-rise">69.5%</span>
+                <p class="callout-text"><strong>Non-collision falls supplied +861 of the +1,238 cyclist rise</strong> from April to December 2020; car collisions rose only +5.9%.</p>
+              </div>
+            </header>
+
+            <div class="board-explore" role="group" aria-label="Explore check 3">
+              <span class="explore-label">Explore</span>
+              <div class="explore-controls"></div>
+              <output class="board-chip" aria-live="off"></output>
+            </div>
+
+            <div class="board-grid">
+              <figure class="panel is-primary" id="c3-a">
+                <span class="panel-tag" aria-hidden="true">A</span>
+                <h3 class="panel-title">April 2020 vs April 2019: traffic crashes beside other hospital activity</h3>
+                <p class="panel-sub">Percentage change vs 2019 &middot; dashed line shows pooled medical + other trauma comparator (&minus;29.4%)</p>
+                <div class="panel-chart" role="img" aria-label="Diverging bars comparing April 2020 changes across medical events, other trauma, all traffic, and the five road users."></div>
+              </figure>
+              <figure class="panel is-supporting" id="c3-b">
+                <span class="panel-tag" aria-hidden="true">B</span>
+                <h3 class="panel-title">April&ndash;December 2020 cyclist rise (+1,238): non-collision falls supplied 70%</h3>
+                <p class="panel-sub">Change in cyclist admissions vs 2019 by counterparty &middot; April&ndash;December 2020</p>
+                <div class="panel-chart" role="img" aria-label="Horizontal bars of cyclist admission change in April-December 2020 by counterparty: non-collision falls +861 (69.5%), car/ute/van +67 (5.4%)."></div>
+              </figure>
+            </div>
+
+            <footer class="board-foot">
+              <p class="board-source">Source: BITRE National Workbook (all causes: Traffic, Medical events, All other trauma events). 2019 vs 2018 placebo movement was 0.5&ndash;2.2%.</p>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ======================== CHECK 4: FIRST NATIONS BOUNDS ======================== -->
+        <section class="board" id="c4" aria-labelledby="c4-h">
+          <div class="board-inner">
+            <header class="board-head">
+              <p class="board-kicker"><span class="part-num">Check 04</span> &middot; Testing Part 05 &middot; First Nations Sensitivity Bounds</p>
+              <h2 id="c4-h">After population and recording checks, 57&ndash;76% of the rise survives</h2>
+              <p class="board-topic">Testing generous correction bounds for incomplete Indigenous identification and 2011 Census vs back-cast denominators still leaves a real per-person rise between +14% and +56%. Age structure is ruled out.</p>
+              <div class="key-callout">
+                <span class="callout-stat is-accent2">+40.9%</span>
+                <p class="callout-text"><strong>Remote areas anchor the finding:</strong> per-person hospitalisations rose 40.9% where identification was already ~99% complete.</p>
+              </div>
+            </header>
+
+            <div class="board-explore" role="group" aria-label="Explore check 4">
+              <span class="explore-label">Explore</span>
+              <div class="explore-controls"></div>
+              <output class="board-chip" aria-live="off"></output>
+            </div>
+
+            <div class="board-grid">
+              <figure class="panel is-primary" id="c4-a">
+                <span class="panel-tag" aria-hidden="true">A</span>
+                <h3 class="panel-title">How much of the +1,053 rise in First Nations admissions remains after each check</h3>
+                <p class="panel-sub">Count rise (2011 to 2021) remaining after population growth and 88% &rarr; 100% identification bounds</p>
+                <div class="panel-chart" role="img" aria-label="Horizontal bars showing +1,053 total rise, +796 (75.6%) after population growth, and +602 (57.1%) after multiplicative identification correction."></div>
+              </figure>
+              <figure class="panel is-supporting" id="c4-b">
+                <span class="panel-tag" aria-hidden="true">B</span>
+                <h3 class="panel-title">Age-standardised rate ratio (First Nations vs non-Indigenous), 2011&ndash;2021</h3>
+                <p class="panel-sub">95% Poisson confidence intervals &middot; showing 2011 denominator sensitivity (0.97 vs 1.18)</p>
+                <div class="panel-chart" role="img" aria-label="Dot plot with 95% intervals showing age-standardised rate ratios: 2011 back-cast 0.97, 2011 Census-based 1.18, 2016 1.17, and 2021 1.49."></div>
+              </figure>
+            </div>
+
+            <footer class="board-foot">
+              <p class="board-source">Source: BITRE First Nations Workbook; ABS back-cast ERP by 5-year age and remoteness; ABS Census-based 2011 denominator (669,900); AIHW 88% identification completeness (2011&ndash;12).</p>
+            </footer>
+          </div>
+        </section>
+
+      </div>
+    </div><!-- /#causes-section -->
+
+    <div class="next-pages-wrap">
+      <nav class="next-pages" aria-label="Continue reading">
+        <a class="next-card" href="index.html">
+          <span class="next-kicker">Part I &middot; Read the Story</span>
+          <strong>The 5-Part Investigation</strong>
+          <span>Follow the full narrative arc from the national road-toll paradox through older cyclists, pedestrian severity, 2020 lockdowns and equity.</span>
+        </a>
+        <a class="next-card" href="solutions.html">
+          <span class="next-kicker">Part II &middot; What Works</span>
+          <strong>Solutions &amp; Personal Guide</strong>
+          <span>Explore Safe System street fixes, 12 ranked policy measures, the 2031 ageing outlook and evidence-graded actions by how you travel.</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p><strong>Beyond the Road Toll</strong> &middot; Team Shu &middot; COS30045 Data Visualisation &middot; Swinburne University of Technology &middot; 2026</p>
+      <p>Primary data: BITRE Hospitalised Injury Data &amp; ARDD; ABS Population Estimates.</p>
+    </div>
+    <div>
+      <p><a href="index.html">Investigation</a> &middot; <a href="solutions.html">Solutions</a> &middot; <a href="causes.html">Behind the Data</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/vendor/d3.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages/causes.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
