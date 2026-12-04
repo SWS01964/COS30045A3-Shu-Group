@@ -112,7 +112,7 @@
           { kind: 'secondary', label: '02 · Older Riders', detail: '+92% cycling rate (75+)', href: 'index.html#ch2' },
           { kind: 'secondary', label: '03 · Volume vs Severity', detail: '1 in 4 hospital deaths', href: 'index.html#ch3' },
           { kind: 'secondary', label: '04 · The 2020 Lockdown', detail: '70% cycling surge was falls', href: 'index.html#ch4' },
-          { kind: 'secondary', label: '05 · Who Is Left Behind', detail: '1.5× First Nations gap', href: 'index.html#ch5' }
+          { kind: 'secondary', label: '05 · Who Carries the Burden', detail: '1.5× rate (as recorded)', href: 'index.html#ch5' }
         ]
       }
     ],
